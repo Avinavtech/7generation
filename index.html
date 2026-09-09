@@ -1,426 +1,1407 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Seven Generations Rental Income helps you build lasting, passive rental income through smart real estate investing — wealth designed to serve seven generations." />
-  <title>Seven Generations Rental Income — Build Generational Wealth Through Rental Real Estate</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LTX — The world model</title>
+<meta name="description" content="LTX builds open world models that give you full control, from production-grade video to systems that understand and operate in the physical world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ───────────────────────────── tokens + globals ───────────────────────────── */
+:root{
+  --retake-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --retake-slow-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family:'Manrope', system-ui, sans-serif;
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+::selection{ background:rgba(255,255,255,0.2); }
+:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%);
+  white-space:nowrap; border:0;
+}
+
+/* ───────────────────────────── stage + media ───────────────────────────── */
+.stage{
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  background:#000;
+}
+.media{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  z-index:0;
+  pointer-events:none;
+  visibility:hidden;
+  background:#000;
+}
+.media.is-visible{ visibility:visible; }
+
+/* ───────────────────────────── hero copy ───────────────────────────── */
+.hero{
+  position:absolute;
+  inset:0;
+  z-index:10;
+  pointer-events:none;
+}
+.hero h1{
+  position:absolute;
+  top:35.9%;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(901px, calc(100vw - 48px));
+  margin:0;
+  text-align:center;
+  font-size:clamp(62px, 6.8vw, 100px);
+  font-weight:500;
+  line-height:0.8;
+  letter-spacing:-0.04em;
+  white-space:nowrap;
+  text-shadow:0 2px 12px rgb(0 0 0 / 0.14);
+}
+.hero h1 span{
+  display:inline-block;
+  opacity:1;
+  filter:blur(0px);
+  transform:translateY(0);
+  transition:
+    opacity 900ms var(--retake-ease),
+    filter 900ms var(--retake-ease),
+    transform 900ms var(--retake-ease);
+}
+.hero h1 span:nth-child(1){ transition-delay:0ms; }
+.hero h1 span:nth-child(2){ transition-delay:90ms; }
+.hero h1 span:nth-child(3){ transition-delay:180ms; }
+.stage.title-hidden .hero h1 span{
+  opacity:0;
+  filter:blur(12px);
+  transform:translateY(-10px);
+}
+.hero p{
+  position:absolute;
+  top:calc(46.78% + 94px);
+  left:50%;
+  transform:translateX(-50%);
+  width:min(734px, calc(100vw - 48px));
+  margin:0;
+  text-align:center;
+  font-size:clamp(14px, 1.25vw, 18px);
+  font-weight:400;
+  line-height:1.2;
+  letter-spacing:-0.04em;
+  text-shadow:0 1px 8px rgb(0 0 0 / 0.16);
+}
+
+/* ───────────────────────────── header ───────────────────────────── */
+.site-header{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:30;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  padding:calc(58px + env(safe-area-inset-top)) 40px 40px;
+  text-shadow:0 1px 6px rgb(0 0 0 / 0.18);
+}
+.brand{ display:flex; align-items:center; }
+.brand .logo{ display:block; line-height:0; color:#fff; }
+.brand .logo svg{ height:24px; width:auto; display:block; }
+.meta{
+  display:flex;
+  align-items:center;
+  margin-left:clamp(48px, 5vw, 70px);
+  gap:clamp(28px, 3vw, 44px);
+  font-size:18px;
+  line-height:1.2;
+  letter-spacing:-0.04em;
+  white-space:nowrap;
+}
+.try{
+  justify-self:end;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:152px;
+  height:38px;
+  border-radius:999px;
+  border:1px solid rgb(255 255 255 / 0.75);
+  background:transparent;
+  color:#fff;
+  font-family:inherit;
+  font-size:18px;
+  font-weight:400;
+  line-height:1.2;
+  letter-spacing:-0.04em;
+  text-decoration:none;
+  white-space:nowrap;
+  position:relative;
+  transition:color 300ms var(--retake-ease), background-color 300ms var(--retake-ease), border-color 300ms var(--retake-ease);
+}
+.try:hover,.try:focus-visible{
+  background:#fff;
+  color:#0b1a26;
+  border-color:#fff;
+}
+
+/* ───────────────────────────── controller ───────────────────────────── */
+.controller{
+  position:absolute;
+  top:46.78%;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(880px, calc(100vw - 48px));
+  height:72px;
+  z-index:20;
+  --glass-x:24%;
+  --glass-y:8%;
+}
+
+/* glass material shared bits */
+.glass::before,
+.glass::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+}
+.glass::before{
+  background:
+    radial-gradient(120% 150% at var(--glass-x,24%) var(--glass-y,8%),
+                    rgb(255 255 255 / 0.25), rgb(255 255 255 / 0) 53%),
+    linear-gradient(115deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0) 42%);
+}
+.glass::after{
+  padding:1px;
+  background:conic-gradient(from 225deg, #7fe3ff, rgb(255 255 255 / 0.35), #ffffff,
+                            #ffd7e6, rgb(255 255 255 / 0.35), #7fe3ff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask-composite:exclude;
+}
+
+/* rear track */
+.track{
+  position:absolute;
+  top:4px;
+  left:0;
+  width:100%;
+  height:64px;
+  border-radius:999px;
+  z-index:0;
+  pointer-events:none;
+  opacity:1;
+  background:rgb(24 55 82 / 0.31);
+  border:1px solid rgb(255 255 255 / 0.2);
+  -webkit-backdrop-filter:blur(9px) saturate(126%) contrast(108%) brightness(103%);
+          backdrop-filter:blur(9px) saturate(126%) contrast(108%) brightness(103%);
+  box-shadow:
+    0 14px 38px rgb(4 24 43 / 0.16),
+    0 2px 7px rgb(4 24 43 / 0.1),
+    inset 1px 1px 0 rgb(255 255 255 / 0.48),
+    inset -1px -1px 0 rgb(21 49 73 / 0.14),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.16);
+  transition:
+    left 980ms var(--retake-slow-ease),
+    width 980ms var(--retake-slow-ease),
+    opacity 520ms var(--retake-ease) 0ms;
+}
+.track::after{ opacity:0.27; }
+
+/* foreground capsule — geometry from custom properties only */
+.capsule{
+  position:absolute;
+  top:-1px;
+  height:72px;
+  left:var(--cap-left, -5px);
+  width:var(--cap-width, calc(20% + 5px));
+  border-radius:999px;
+  z-index:1;
+  pointer-events:none;
+  opacity:1;
+  background:rgb(246 251 255 / 0.24);
+  border:1px solid rgb(255 255 255 / 0.28);
+  -webkit-backdrop-filter:blur(13px) saturate(128%) contrast(107%) brightness(105%);
+          backdrop-filter:blur(13px) saturate(128%) contrast(107%) brightness(105%);
+  box-shadow:
+    0 11px 28px rgb(4 24 43 / 0.17),
+    0 2px 6px rgb(4 24 43 / 0.1),
+    inset 1px 1px 0 rgb(255 255 255 / 0.62),
+    inset -1px -1px 0 rgb(20 49 73 / 0.18),
+    inset 0 0 12px rgb(255 255 255 / 0.055);
+  transition:
+    left 620ms var(--retake-ease),
+    width 620ms var(--retake-ease),
+    background-color 620ms var(--retake-ease),
+    opacity 520ms var(--retake-ease);
+}
+.capsule::after{ opacity:0.30; }
+
+/* invisible twin used to measure the collapsed capsule's target centre */
+.cap-ghost{
+  position:absolute;
+  top:-1px;
+  left:calc(50% - 100px);
+  width:200px;
+  height:72px;
+  border-radius:999px;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* cells */
+.cells{
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  align-items:center;
+  z-index:2;
+}
+.cell{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+  padding:0 14px;
+  margin:0;
+  color:#fff;
+  font-family:inherit;
+  font-size:23px;
+  font-weight:400;
+  line-height:1.2;
+  letter-spacing:-0.04em;
+  white-space:nowrap;
+  opacity:1;
+  filter:blur(0px);
+  transform:none;
+  transition:
+    opacity 420ms var(--retake-ease),
+    filter 420ms var(--retake-ease),
+    transform 980ms var(--retake-slow-ease);
+}
+button.cell{
+  background:transparent;
+  border:0;
+  border-radius:999px;
+  cursor:pointer;
+  -webkit-appearance:none;
+          appearance:none;
+}
+button.cell:disabled{ cursor:default; }
+.cell.label{
+  pointer-events:none;
+  transition:
+    opacity 300ms var(--retake-ease),
+    filter 420ms var(--retake-ease),
+    transform 980ms var(--retake-slow-ease);
+}
+.controller.hl .cell.label{ opacity:0.5; }
+
+/* collapse choreography */
+.controller.collapsed .capsule{
+  left:calc(50% - 100px);
+  width:200px;
+  background:rgb(246 251 255 / 0.14);
+  transition:
+    left 980ms var(--retake-slow-ease),
+    width 980ms var(--retake-slow-ease),
+    background-color 980ms var(--retake-slow-ease),
+    opacity 520ms var(--retake-ease);
+}
+.controller.collapsed .track{
+  left:calc(50% - 96px);
+  width:192px;
+}
+.controller.rear-hidden .track{
+  opacity:0;
+  transition:
+    left 980ms var(--retake-slow-ease),
+    width 980ms var(--retake-slow-ease),
+    opacity 400ms linear 650ms;
+}
+.cell.is-dim{
+  opacity:0;
+  filter:blur(10px);
+  transform:scale(0.94);
+  pointer-events:none;
+  transition:
+    opacity 420ms var(--retake-ease),
+    filter 420ms var(--retake-ease),
+    transform 420ms var(--retake-ease);
+}
+.controller.restoring .cell{
+  transition:
+    opacity 760ms var(--retake-ease) 60ms,
+    filter 760ms var(--retake-ease) 60ms,
+    transform 980ms var(--retake-slow-ease);
+}
+
+/* selected state — Reset */
+@keyframes resetIn{
+  from{ opacity:0; filter:blur(10px); }
+  to{ opacity:1; filter:blur(0px); }
+}
+.cell.is-reset{
+  animation:resetIn 520ms var(--retake-ease) both;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+}
+.cell.reset-out,
+.controller.restoring .cell.reset-out{
+  animation:none;
+  opacity:0;
+  filter:blur(0px);
+  transition:opacity 300ms var(--retake-ease);
+}
+
+/* ───────────────────────────── notice ───────────────────────────── */
+.notice{
+  position:absolute;
+  left:50%;
+  bottom:calc(28px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  z-index:40;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  max-width:min(560px, calc(100vw - 32px));
+  padding:12px 16px;
+  border-radius:16px;
+  font-size:15px;
+  line-height:1.25;
+  letter-spacing:-0.03em;
+  background:rgb(24 55 82 / 0.42);
+  border:1px solid rgb(255 255 255 / 0.24);
+  -webkit-backdrop-filter:blur(11px) saturate(124%);
+          backdrop-filter:blur(11px) saturate(124%);
+  box-shadow:0 12px 32px rgb(4 24 43 / 0.24);
+}
+.notice[hidden]{ display:none; }
+.notice button{
+  flex:0 0 auto;
+  font-family:inherit;
+  font-size:15px;
+  letter-spacing:-0.03em;
+  color:#fff;
+  background:transparent;
+  border:1px solid rgb(255 255 255 / 0.7);
+  border-radius:999px;
+  padding:7px 18px;
+  min-height:36px;
+  cursor:pointer;
+  transition:color 300ms var(--retake-ease), background-color 300ms var(--retake-ease);
+}
+.notice button:hover,.notice button:focus-visible{ background:#fff; color:#0b1a26; }
+
+/* ───────────────────────────── responsive ───────────────────────────── */
+@media (max-width:900px){
+  .site-header{ padding:calc(24px + env(safe-area-inset-top)) 24px 24px; }
+  .meta{ font-size:14px; gap:22px; margin-left:34px; }
+  .try{ width:116px; height:36px; font-size:14px; }
+  .cell{ font-size:clamp(17px, 2.5vw, 24px); }
+}
+
+@media (max-width:700px){
+  .site-header{ padding-left:18px; padding-right:18px; }
+  .brand .logo svg{ height:21px; }
+  .meta{ font-size:12px; }
+  .meta .meta-2{ display:none; }
+  .try{ width:92px; height:34px; font-size:13px; }
+  .try::after{
+    content:"";
+    position:absolute;
+    inset:-6px -10px;
+    border-radius:999px;
+  }
+
+  .hero h1{
+    top:34%;
+    width:calc(100vw - 40px);
+    font-size:clamp(48px, 14vw, 64px);
+    line-height:0.88;
+    white-space:normal;
+  }
+  .hero p{
+    top:77%;
+    width:calc(100vw - 44px);
+    font-size:14px;
+  }
+
+  .controller{
+    top:53%;
+    width:calc(100vw - 40px);
+    height:156px;
+  }
+  .track{
+    top:0;
+    height:156px;
+    border-radius:28px;
+  }
+  .controller.collapsed .track{ left:0; width:100%; }
+
+  .cells{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    grid-template-rows:48px 54px 54px;
+    align-items:stretch;
+  }
+  .cell{
+    font-size:17px;
+    padding:0 10px;
+  }
+  .cell.label{ grid-column:1 / -1; }
+  .cells > .cell:nth-child(1),
+  .cells > .cell:nth-child(2),
+  .cells > .cell:nth-child(3){
+    border-bottom:1px solid rgb(255 255 255 / 0.12);
+  }
+  .cells > .cell:nth-child(2),
+  .cells > .cell:nth-child(4){
+    border-right:1px solid rgb(255 255 255 / 0.12);
+  }
+  button.cell{ border-radius:0; }
+  button.cell:active{ background:rgb(255 255 255 / 0.08); }
+  button.cell:focus-visible{ outline:2px solid #fff; outline-offset:-3px; }
+
+  /* no sliding hover capsule on touch layouts */
+  .capsule{ opacity:0; pointer-events:none; }
+  .controller.collapsed .capsule{
+    opacity:1;
+    left:50%;
+    top:4vh;
+    top:4dvh;
+    width:196px;
+    height:64px;
+    transform:translate(-50%, -50%);
+    border-radius:999px;
+    background:rgb(246 251 255 / 0.18);
+  }
+  .cap-ghost{
+    left:50%;
+    top:4vh;
+    top:4dvh;
+    width:196px;
+    height:64px;
+    transform:translate(-50%, -50%);
+  }
+}
+
+@media (max-width:700px) and (max-height:700px){
+  .controller{ top:50%; }
+  .hero p{
+    top:calc(50% + 168px);
+    width:calc(100vw - 32px);
+    font-size:13px;
+  }
+}
+
+@media (max-height:520px) and (orientation:landscape){
+  .hero h1{
+    top:20%;
+    font-size:clamp(34px, 8vh, 56px);
+  }
+  .controller{ top:50%; }
+  .hero p{
+    top:auto;
+    bottom:8px;
+    font-size:13px;
+  }
+}
+
+@media (max-width:700px) and (max-height:520px) and (orientation:landscape){
+  /* the tightest case (a small phone on its side): pull the header band up and in
+     so the two-line headline at top:12% clears the meta text */
+  .site-header{
+    padding-top:calc(10px + env(safe-area-inset-top));
+    padding-bottom:10px;
+  }
+  .meta{ margin-left:20px; }
+  .hero h1{
+    top:12%;
+    font-size:clamp(28px, 7vh, 44px);
+  }
+  .controller{ top:46%; height:118px; }
+  .track{ height:118px; }
+  .cells{ grid-template-rows:36px 41px 41px; }
+  .cell{ font-size:15px; }
+  .hero p{ bottom:6px; font-size:12px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .capsule,
+  .track,
+  .cell,
+  .hero h1 span,
+  .try{
+    transition-duration:1ms !important;
+    transition-delay:0ms !important;
+    animation-duration:1ms !important;
+    animation-delay:0ms !important;
+  }
+  .cell.is-dim,
+  .stage.title-hidden .hero h1 span,
+  .cell.is-reset{
+    filter:none !important;
+  }
+}
+</style>
 </head>
 <body>
-  <!-- Header / Navigation -->
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a href="#top" class="brand" aria-label="Seven Generations Rental Income home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
-            <path d="M16 2C9 8 6 13 6 19a10 10 0 0020 0c0-6-3-11-10-17z" fill="currentColor" opacity="0.9"/>
-            <path d="M16 30V13M16 18l-4-4M16 22l4-4" stroke="#0d1b16" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <strong>Seven Generations</strong>
-          <em>Rental Income</em>
-        </span>
-      </a>
 
-      <nav class="main-nav" aria-label="Primary">
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#how">How It Works</a></li>
-          <li><a href="#why">Why Rental Income</a></li>
-          <li><a href="#properties">Properties</a></li>
-          <li><a href="#results">Results</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact" class="btn btn-nav">Get Started</a></li>
-        </ul>
-      </nav>
+<div class="stage" id="stage">
+
+  <!-- ── media: eight persistent clips, fixed src, never remounted ── -->
+  <video class="media" id="v-colorway-fwd" src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/video-1.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="media" id="v-colorway-rev" src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/video-1-reverse.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="media" id="v-scene-fwd" src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/video-2.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="media" id="v-scene-rev" src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/video-2-reverse.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="media" id="v-light-fwd" src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/video-3.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="media" id="v-light-rev" src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/video-3-reverse.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="media" id="v-fullLook-fwd" src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/video-4.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="media" id="v-fullLook-rev" src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/designs/video-4-reverse.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+
+  <!-- ── hero copy ── -->
+  <div class="hero">
+    <h1><span>The</span> <span>world</span> <span>model</span></h1>
+    <p>LTX builds open world models that give you full control, from production-grade video to systems that understand and operate in the physical world.</p>
+  </div>
+
+  <!-- ── controller ── -->
+  <div class="controller" id="controller" role="group" aria-label="Scene state controller">
+    <div class="track glass" id="track" aria-hidden="true"></div>
+    <div class="capsule glass" id="capsule" aria-hidden="true"></div>
+    <div class="cap-ghost" id="capGhost" aria-hidden="true"></div>
+    <div class="cells" id="cells">
+      <div class="cell label" id="labelCell">Select state &rarr;</div>
+      <button type="button" class="cell" id="btn-scene" data-branch="scene" data-index="1" disabled aria-disabled="true">Scene</button>
+      <button type="button" class="cell" id="btn-light" data-branch="light" data-index="2" disabled aria-disabled="true">Lighting</button>
+      <button type="button" class="cell" id="btn-colorway" data-branch="colorway" data-index="3" disabled aria-disabled="true">Clothing</button>
+      <button type="button" class="cell" id="btn-fullLook" data-branch="fullLook" data-index="4" disabled aria-disabled="true">Cast</button>
     </div>
+  </div>
+
+  <!-- ── header ── -->
+  <header class="site-header">
+    <div class="brand">
+      <a class="logo" href="#" aria-label="LTX home">
+        <svg viewBox="0 0 75 32" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#ffffff" d="M2 4h7.2v17.8h12.1V28H2V4z"/>
+          <path fill="#ffffff" d="M24.2 4h22.4v6.2h-7.6V28h-7.2V10.2h-7.6V4z"/>
+          <path fill="#ffffff" d="M48.2 4h8.3l4.9 7.9L66.3 4h8.3l-9 12 9 12h-8.3l-4.9-7.9L56.5 28h-8.3l9-12-9-12z"/>
+        </svg>
+      </a>
+      <div class="meta">
+        <span class="meta-1">LTX-2.5 is here</span>
+        <span class="meta-2">Smarter. Faster</span>
+      </div>
+    </div>
+    <div></div>
+    <a class="try" href="https://app.ltx.io/" target="_blank" rel="noopener noreferrer">Try now</a>
   </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Generational wealth, built on real property</p>
-          <h1>Rental income that outlives you.</h1>
-          <p class="lede">
-            We help everyday investors buy, place, and hold cash-flowing rental
-            real estate — so a decision you make today can pay dividends for
-            seven generations to come.
-          </p>
-          <div class="hero-cta">
-            <a href="#contact" class="btn btn-primary">Start your portfolio</a>
-            <a href="#how" class="btn btn-ghost">See how it works</a>
-          </div>
-          <ul class="hero-trust">
-            <li><strong>$180M+</strong><span>Property value placed</span></li>
-            <li><strong>1,400+</strong><span>Doors under investment</span></li>
-            <li><strong>8.6%</strong><span>Avg. target cash-on-cash</span></li>
-          </ul>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-card">
-            <div class="hero-card-head">
-              <span class="dot dot-green"></span>
-              <span>Monthly rental cash flow</span>
-            </div>
-            <div class="hero-chart">
-              <span style="--h:38%"></span>
-              <span style="--h:52%"></span>
-              <span style="--h:47%"></span>
-              <span style="--h:63%"></span>
-              <span style="--h:71%"></span>
-              <span style="--h:82%"></span>
-              <span style="--h:95%"></span>
-            </div>
-            <div class="hero-card-foot">
-              <div><strong>+$2,340</strong><span>net / mo</span></div>
-              <div><strong>Occupied</strong><span>98% portfolio</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- ── status + notice ── -->
+  <div class="sr-only" id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="notice" id="notice" hidden>
+    <span id="noticeText"></span>
+    <button type="button" id="retryBtn">Retry</button>
+  </div>
 
-    <!-- Trust bar -->
-    <section class="logos" aria-label="As featured in">
-      <div class="container logos-row">
-        <span>As seen in the world of long-term investing</span>
-        <div class="logos-list">
-          <span>WEALTH WEEKLY</span>
-          <span>THE INCOME REPORT</span>
-          <span>DOOR &amp; ACRE</span>
-          <span>LEGACY BUILDERS</span>
-        </div>
-      </div>
-    </section>
+</div>
 
-    <!-- How it works -->
-    <section class="section" id="how">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">How it works</p>
-          <h2>Four steps from savings to a self-sustaining portfolio</h2>
-          <p class="section-sub">
-            You bring the goal. We bring the market data, the deals, and the
-            operations — so ownership feels calm, not chaotic.
-          </p>
-        </div>
+<script>
+(function () {
+  'use strict';
 
-        <ol class="steps">
-          <li class="step">
-            <span class="step-num">01</span>
-            <h3>Set your legacy plan</h3>
-            <p>We map your capital, timeline, and income goals into a clear
-               rental roadmap you can actually follow.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">02</span>
-            <h3>Source vetted doors</h3>
-            <p>Our team surfaces cash-flowing single-family and small
-               multifamily properties in resilient rental markets.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">03</span>
-            <h3>Acquire &amp; place tenants</h3>
-            <p>We handle the numbers, inspections, financing intro, and
-               tenant placement so the door earns from month one.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">04</span>
-            <h3>Hold &amp; compound</h3>
-            <p>Rents rise, loans shrink, and equity grows — building income
-               meant to pass down, not run out.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
+  /* ─────────────────────────── config ─────────────────────────── */
 
-    <!-- Why rental income -->
-    <section class="section section-alt" id="why">
-      <div class="container why-grid">
-        <div class="why-copy">
-          <p class="eyebrow">Why rental income</p>
-          <h2>The oldest wealth strategy, done deliberately</h2>
-          <p class="section-sub">
-            Land and shelter have funded families for centuries. Rental real
-            estate turns a single decision into four engines of return that
-            work while you sleep.
-          </p>
-          <ul class="feature-list">
-            <li>
-              <span class="feature-icon">↗</span>
-              <div>
-                <h3>Monthly cash flow</h3>
-                <p>Tenants cover the mortgage and put spendable income in your pocket every month.</p>
-              </div>
-            </li>
-            <li>
-              <span class="feature-icon">◆</span>
-              <div>
-                <h3>Debt paydown</h3>
-                <p>Each rent payment quietly builds your equity — someone else retires your loan.</p>
-              </div>
-            </li>
-            <li>
-              <span class="feature-icon">▲</span>
-              <div>
-                <h3>Long-term appreciation</h3>
-                <p>Well-chosen markets grow in value across decades, not headlines.</p>
-              </div>
-            </li>
-            <li>
-              <span class="feature-icon">✶</span>
-              <div>
-                <h3>Tax advantages</h3>
-                <p>Depreciation and deductions can shelter income the way few assets can.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <aside class="why-panel">
-          <h3>The seven-generation test</h3>
-          <p>
-            The Haudenosaunee taught that every decision should weigh its impact
-            seven generations ahead. We apply that same test to every property:
-          </p>
-          <ul class="check-list">
-            <li>Does it cash flow through good years and bad?</li>
-            <li>Is the market grounded in real jobs and real demand?</li>
-            <li>Could this door be handed down, not just sold?</li>
-            <li>Does the debt stay conservative and survivable?</li>
-          </ul>
-          <p class="panel-note">If a deal fails the test, we pass. Patience is part of the return.</p>
-        </aside>
-      </div>
-    </section>
+  var FIRST_FRAME_TIMEOUT = 12000;
+  var DEFAULT_GUARD = 0.08;
+  var STALE = { stale: true };
 
-    <!-- Properties -->
-    <section class="section" id="properties">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Sample properties</p>
-          <h2>The kind of doors we build portfolios from</h2>
-          <p class="section-sub">Representative deals across resilient, tenant-friendly rental markets.</p>
-        </div>
+  var LABELS = {
+    scene: 'Scene',
+    light: 'Lighting',
+    colorway: 'Clothing',
+    fullLook: 'Cast'
+  };
 
-        <div class="property-grid">
-          <article class="property-card">
-            <div class="property-img img-1" aria-hidden="true"><span class="tag">Single-family</span></div>
-            <div class="property-body">
-              <h3>Cedar Row Rental</h3>
-              <p class="property-loc">Columbus, OH</p>
-              <ul class="property-stats">
-                <li><strong>$214k</strong><span>Price</span></li>
-                <li><strong>$1,850</strong><span>Rent / mo</span></li>
-                <li><strong>8.9%</strong><span>Cash-on-cash</span></li>
-              </ul>
-            </div>
-          </article>
+  var BRANCHES = ['scene', 'light', 'colorway', 'fullLook'];
 
-          <article class="property-card">
-            <div class="property-img img-2" aria-hidden="true"><span class="tag">Duplex</span></div>
-            <div class="property-body">
-              <h3>Maple &amp; Vine Duplex</h3>
-              <p class="property-loc">Kansas City, MO</p>
-              <ul class="property-stats">
-                <li><strong>$298k</strong><span>Price</span></li>
-                <li><strong>$2,760</strong><span>Rent / mo</span></li>
-                <li><strong>9.4%</strong><span>Cash-on-cash</span></li>
-              </ul>
-            </div>
-          </article>
+  /* per-clip metadata; guard = seconds before duration to park the frame */
+  var CLIPS = {
+    scene: {
+      fwd: { id: 'v-scene-fwd', duration: 2.08, guard: DEFAULT_GUARD },
+      rev: { id: 'v-scene-rev', duration: 2.08, guard: 0.18 }
+    },
+    light: {
+      fwd: { id: 'v-light-fwd', duration: 2.08, guard: DEFAULT_GUARD },
+      rev: { id: 'v-light-rev', duration: 2.04, guard: DEFAULT_GUARD }
+    },
+    colorway: {
+      fwd: { id: 'v-colorway-fwd', duration: 2.08, guard: DEFAULT_GUARD },
+      rev: { id: 'v-colorway-rev', duration: 2.08, guard: DEFAULT_GUARD }
+    },
+    fullLook: {
+      fwd: { id: 'v-fullLook-fwd', duration: 3.00, guard: DEFAULT_GUARD },
+      rev: { id: 'v-fullLook-rev', duration: 2.48, guard: DEFAULT_GUARD }
+    }
+  };
 
-          <article class="property-card">
-            <div class="property-img img-3" aria-hidden="true"><span class="tag">Fourplex</span></div>
-            <div class="property-body">
-              <h3>Riverbend Fourplex</h3>
-              <p class="property-loc">Birmingham, AL</p>
-              <ul class="property-stats">
-                <li><strong>$465k</strong><span>Price</span></li>
-                <li><strong>$4,480</strong><span>Rent / mo</span></li>
-                <li><strong>10.1%</strong><span>Cash-on-cash</span></li>
-              </ul>
-            </div>
-          </article>
-        </div>
-        <p class="property-disclaimer">Illustrative examples for education only. Past or projected performance is not a guarantee of future results.</p>
-      </div>
-    </section>
+  /* capsule geometry per grid index — 5px protrusion at both outer ends */
+  var POS = [
+    { left: '-5px', width: 'calc(20% + 5px)' },
+    { left: '20%',  width: '20%' },
+    { left: '40%',  width: '20%' },
+    { left: '60%',  width: '20%' },
+    { left: '80%',  width: 'calc(20% + 5px)' }
+  ];
 
-    <!-- Results / stats -->
-    <section class="section results" id="results">
-      <div class="container">
-        <div class="section-head center">
-          <p class="eyebrow light">Results that compound</p>
-          <h2>Numbers built to be handed down</h2>
-        </div>
-        <div class="results-grid">
-          <div class="result"><strong data-count="180" data-prefix="$" data-suffix="M+">$180M+</strong><span>Property value placed</span></div>
-          <div class="result"><strong data-count="1400" data-suffix="+">1,400+</strong><span>Rental doors invested</span></div>
-          <div class="result"><strong data-count="98" data-suffix="%">98%</strong><span>Portfolio occupancy</span></div>
-          <div class="result"><strong data-count="12" data-suffix=" yrs">12 yrs</strong><span>Average hold horizon</span></div>
-        </div>
-      </div>
-    </section>
+  /* ─────────────────────────── elements ─────────────────────────── */
 
-    <!-- Testimonials -->
-    <section class="section section-alt" id="stories">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Investor stories</p>
-          <h2>Families building income that lasts</h2>
-        </div>
-        <div class="testimonial-grid">
-          <figure class="testimonial">
-            <blockquote>"I went from one nervous rental to six calm ones. The seven-generation framing changed how I think about every dollar."</blockquote>
-            <figcaption><span class="avatar" aria-hidden="true">DM</span><span><strong>Dana M.</strong><em>Teacher &amp; investor, 6 doors</em></span></figcaption>
-          </figure>
-          <figure class="testimonial">
-            <blockquote>"They talked me out of a bad deal before they ever sold me a good one. That's when I knew I could trust the process."</blockquote>
-            <figcaption><span class="avatar" aria-hidden="true">RT</span><span><strong>Raymond T.</strong><em>Retiree, 3 doors</em></span></figcaption>
-          </figure>
-          <figure class="testimonial">
-            <blockquote>"My kids will inherit cash flow, not just a house. That's the whole point, and Seven Generations made it real."</blockquote>
-            <figcaption><span class="avatar" aria-hidden="true">AL</span><span><strong>Amara L.</strong><em>Nurse &amp; investor, 4 doors</em></span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+  var stage      = document.getElementById('stage');
+  var controller = document.getElementById('controller');
+  var capGhost   = document.getElementById('capGhost');
+  var labelCell  = document.getElementById('labelCell');
+  var statusEl   = document.getElementById('status');
+  var notice     = document.getElementById('notice');
+  var noticeText = document.getElementById('noticeText');
+  var retryBtn   = document.getElementById('retryBtn');
 
-    <!-- FAQ -->
-    <section class="section" id="faq">
-      <div class="container faq-wrap">
-        <div class="section-head">
-          <p class="eyebrow">Questions</p>
-          <h2>What you're probably wondering</h2>
-        </div>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>How much money do I need to get started?</summary>
-            <p>Many of our investors start their first door with 20–25% down plus reserves — often $40k–$60k depending on the market. We'll build a plan around your actual capital, not a one-size number.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Do I have to manage tenants myself?</summary>
-            <p>No. We help you place vetted property management so the portfolio runs largely hands-off. You stay the owner and decision-maker; you don't have to be the maintenance line.</p>
-          </details>
-          <details class="faq-item">
-            <summary>What markets do you invest in?</summary>
-            <p>We focus on stable, job-diverse rental markets across the Midwest and Southeast where rents cover costs comfortably rather than relying on speculation.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Is this passive income really passive?</summary>
-            <p>It's closer to "managed" than "effortless." With the right property, financing, and management in place, most owners spend only a few hours a month reviewing performance.</p>
-          </details>
-          <details class="faq-item">
-            <summary>What if the market drops?</summary>
-            <p>We underwrite every deal to cash flow through downturns and keep debt conservative. Rental demand tends to stay strong precisely when buying slows — that resilience is the point.</p>
-          </details>
-        </div>
-      </div>
-    </section>
+  var buttons = {};
+  var buttonList = [];
+  var i, b;
+  for (i = 0; i < BRANCHES.length; i++) {
+    b = document.getElementById('btn-' + BRANCHES[i]);
+    buttons[BRANCHES[i]] = b;
+    buttonList.push(b);
+  }
 
-    <!-- Contact / CTA -->
-    <section class="section cta" id="contact">
-      <div class="container cta-grid">
-        <div class="cta-copy">
-          <p class="eyebrow light">Get started</p>
-          <h2>Plant the first door of a seven-generation portfolio</h2>
-          <p class="section-sub light">
-            Tell us where you are today. We'll send a free, no-pressure rental
-            income roadmap tailored to your goals and capital.
-          </p>
-          <ul class="cta-points">
-            <li>✓ A personalized rental income plan</li>
-            <li>✓ Sample deals matched to your budget</li>
-            <li>✓ A real human, not a sales script</li>
-          </ul>
-        </div>
+  /* resolve <video> elements once */
+  var allClips = [];
+  (function () {
+    var k, d, clip;
+    for (k = 0; k < BRANCHES.length; k++) {
+      for (d = 0; d < 2; d++) {
+        clip = CLIPS[BRANCHES[k]][d === 0 ? 'fwd' : 'rev'];
+        clip.el = document.getElementById(clip.id);
+        clip.ready = false;
+        clip.failed = false;
+        clip.branch = BRANCHES[k];
+        allClips.push(clip);
+      }
+    }
+  })();
 
-        <form class="cta-form" id="lead-form" novalidate>
-          <div class="field">
-            <label for="name">Full name</label>
-            <input type="text" id="name" name="name" autocomplete="name" required placeholder="Jordan Rivera" />
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@email.com" />
-          </div>
-          <div class="field">
-            <label for="capital">Capital to invest</label>
-            <select id="capital" name="capital" required>
-              <option value="" disabled selected>Select a range</option>
-              <option>Under $50k</option>
-              <option>$50k – $100k</option>
-              <option>$100k – $250k</option>
-              <option>$250k+</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="goal">Your goal (optional)</label>
-            <textarea id="goal" name="goal" rows="3" placeholder="e.g. Replace $3,000/mo of income in 10 years"></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">Send my free roadmap</button>
-          <p class="form-note" id="form-note" role="status" aria-live="polite">We'll never share your information. No spam, ever.</p>
-        </form>
-      </div>
-    </section>
-  </main>
+  /* ─────────────────────────── refs (never re-rendered) ─────────────────────────── */
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="#top" class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-              <path d="M16 2C9 8 6 13 6 19a10 10 0 0020 0c0-6-3-11-10-17z" fill="currentColor" opacity="0.9"/>
-              <path d="M16 30V13M16 18l-4-4M16 22l4-4" stroke="#0d1b16" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="brand-text"><strong>Seven Generations</strong><em>Rental Income</em></span>
-        </a>
-        <p>Building rental real estate wealth designed to serve seven generations.</p>
-      </div>
-      <nav class="footer-col" aria-label="Explore">
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#why">Why rental income</a></li>
-          <li><a href="#properties">Properties</a></li>
-          <li><a href="#results">Results</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Company">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#stories">Investor stories</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Get started</a></li>
-        </ul>
-      </nav>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:hello@sevengenerations.example">hello@sevengenerations.example</a></li>
-          <li><a href="tel:+18005550137">+1 (800) 555-0137</a></li>
-          <li>Mon–Fri, 9am–6pm CT</li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>© <span id="year">2026</span> Seven Generations Rental Income. All rights reserved.</p>
-      <p class="disclaimer">Educational content only and not financial, tax, or investment advice. Real estate involves risk, including loss of principal.</p>
-    </div>
-  </footer>
+  var sceneState = 'base';        /* 'base' | branch name */
+  var inTransition = false;       /* synchronous input lock */
+  var token = 0;                  /* transition token */
+  var visibleVideo = null;
+  var activeStarter = null;
+  var holdCancel = null;
+  var titleTimer = null;
+  var restoreTimer = null;
+  var lastAttempt = null;
+  var hoverIndex = 0;
+  var focusIndex = 0;
+  var glassRaf = null;
+  var controllerRect = null;
+  var basePrimed = false;
+  var announcedReady = false;
 
-  <script src="script.js"></script>
+  function isCurrent(tk) { return tk === token; }
+
+  var announceFlip = false;
+  function announce(msg) {
+    /* a live region ignores an identical write — alternate an invisible suffix */
+    announceFlip = !announceFlip;
+    statusEl.textContent = announceFlip ? msg : msg + '\u00A0';
+  }
+
+  /* ─────────────────────────── media helpers ─────────────────────────── */
+
+  function showOnly(video) {
+    if (visibleVideo === video) { return; }
+    video.classList.add('is-visible');
+    if (visibleVideo) { visibleVideo.classList.remove('is-visible'); }
+    visibleVideo = video;
+  }
+
+  function pauseAllExcept(keep) {
+    var n;
+    for (n = 0; n < allClips.length; n++) {
+      if (allClips[n].el !== keep) {
+        try { allClips[n].el.pause(); } catch (e) {}
+      }
+    }
+  }
+
+  function durationOf(clip) {
+    var d = clip.el.duration;
+    return (typeof d === 'number' && isFinite(d) && d > 0) ? d : clip.duration;
+  }
+
+  function rewindToZero(video) {
+    return new Promise(function (resolve) {
+      if (!(video.currentTime > 0.001)) { resolve(); return; }
+      var settled = false;
+      var onSeeked = function () {
+        if (settled) { return; }
+        settled = true;
+        video.removeEventListener('seeked', onSeeked);
+        resolve();
+      };
+      video.addEventListener('seeked', onSeeked);
+      try {
+        video.currentTime = 0;
+      } catch (e) {
+        if (!settled) {
+          settled = true;
+          video.removeEventListener('seeked', onSeeked);
+          resolve();
+        }
+      }
+    });
+  }
+
+  /* ───────── ClipStarter: play + wait for a decoded first frame ───────── */
+
+  function ClipStarter(video, tk) {
+    var self = this;
+    this.video = video;
+    this.token = tk;
+    this.done = false;
+    this.rvfcId = null;
+    this.rafId = null;
+    this.timerId = null;
+    this.remaining = FIRST_FRAME_TIMEOUT;
+    this.timerStart = 0;
+    this.cleanups = [];
+    this.framePromise = new Promise(function (resolve, reject) {
+      self._res = resolve;
+      self._rej = reject;
+    });
+  }
+
+  ClipStarter.prototype._finish = function (err) {
+    if (this.done) { return; }
+    this.done = true;
+    this.cleanup();
+    if (err) { this._rej(err); } else { this._res(); }
+  };
+
+  ClipStarter.prototype.cleanup = function () {
+    var v = this.video, n;
+    if (this.rvfcId !== null && typeof v.cancelVideoFrameCallback === 'function') {
+      try { v.cancelVideoFrameCallback(this.rvfcId); } catch (e) {}
+    }
+    this.rvfcId = null;
+    if (this.rafId !== null) { cancelAnimationFrame(this.rafId); this.rafId = null; }
+    if (this.timerId !== null) { clearTimeout(this.timerId); this.timerId = null; }
+    for (n = 0; n < this.cleanups.length; n++) { this.cleanups[n](); }
+    this.cleanups = [];
+  };
+
+  ClipStarter.prototype.cancel = function () {
+    if (this.done) { return; }
+    this.done = true;
+    this.cleanup();
+    this._rej(STALE);
+  };
+
+  ClipStarter.prototype.startTimer = function () {
+    var self = this;
+    if (this.done || document.hidden) { return; }
+    this.timerStart = Date.now();
+    this.timerId = setTimeout(function () {
+      self.timerId = null;
+      self._finish(new Error('first-frame-timeout'));
+    }, this.remaining);
+  };
+
+  ClipStarter.prototype.pauseTimer = function () {
+    if (this.timerId === null) { return; }
+    clearTimeout(this.timerId);
+    this.timerId = null;
+    this.remaining = Math.max(1000, this.remaining - (Date.now() - this.timerStart));
+  };
+
+  /* Register frame detection BEFORE play(); a timeout is never a success. */
+  ClipStarter.prototype.start = function () {
+    var self = this;
+    var v = this.video;
+
+    if (typeof v.requestVideoFrameCallback === 'function') {
+      var onFrame = function (now, meta) {
+        self.rvfcId = null;
+        if (self.done) { return; }
+        if (!isCurrent(self.token)) { self._finish(STALE); return; }
+        /* a stale endpoint frame carries a large mediaTime — keep waiting */
+        if (meta && typeof meta.mediaTime === 'number' &&
+            meta.mediaTime <= 0.5 && v.readyState >= 2) {
+          self._finish(null);
+          return;
+        }
+        self.rvfcId = v.requestVideoFrameCallback(onFrame);
+      };
+      this.rvfcId = v.requestVideoFrameCallback(onFrame);
+    } else {
+      var playingSeen = false;
+      var onPlaying = function () { playingSeen = true; };
+      v.addEventListener('playing', onPlaying);
+      this.cleanups.push(function () { v.removeEventListener('playing', onPlaying); });
+
+      var settleTicks = 0;
+      var tick = function () {
+        self.rafId = null;
+        if (self.done) { return; }
+        if (!isCurrent(self.token)) { self._finish(STALE); return; }
+        if (playingSeen && v.readyState >= 2 && v.currentTime > 0 && !v.seeking) {
+          settleTicks++;
+          if (settleTicks >= 2) { self._finish(null); return; }
+        } else {
+          settleTicks = 0;
+        }
+        self.rafId = requestAnimationFrame(tick);
+      };
+      this.rafId = requestAnimationFrame(tick);
+    }
+
+    var onError = function () { self._finish(new Error('media-error')); };
+    v.addEventListener('error', onError);
+    this.cleanups.push(function () { v.removeEventListener('error', onError); });
+
+    /* frame callbacks freeze in a background tab: pause the deadline, park the clip */
+    var onVis = function () {
+      if (self.done) { return; }
+      if (document.hidden) {
+        self.pauseTimer();
+        try { v.pause(); v.currentTime = 0; } catch (e) {}
+      } else {
+        self.startTimer();
+        var rp = v.play();
+        if (rp && typeof rp.then === 'function') { rp.then(null, function () {}); }
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    this.cleanups.push(function () { document.removeEventListener('visibilitychange', onVis); });
+
+    var playPromise;
+    try { playPromise = v.play(); } catch (e) { playPromise = Promise.reject(e); }
+    if (!playPromise || typeof playPromise.then !== 'function') { playPromise = Promise.resolve(); }
+
+    this.startTimer();
+
+    /* Promise.all propagates a play() rejection — a bare catch would strand us */
+    return Promise.all([playPromise, this.framePromise]);
+  };
+
+  /* ───────── terminal hold: pause the ACTIVE clip on its valid last frame ───────── */
+
+  function waitForHold(clip, tk) {
+    return new Promise(function (resolve) {
+      var v = clip.el;
+      var dur = durationOf(clip);
+      var holdAt = Math.max(0, dur - clip.guard);
+      var done = false;
+      var raf = null;
+
+      function teardown() {
+        if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+        v.removeEventListener('ended', onEnded);
+        holdCancel = null;
+      }
+      function finish() {
+        if (done) { return; }
+        done = true;
+        teardown();
+        try { v.pause(); } catch (e) {}
+        resolve();
+      }
+      function onEnded() { finish(); }   /* fallback only */
+
+      holdCancel = function () {
+        if (done) { return; }
+        done = true;
+        teardown();
+        resolve();
+      };
+
+      v.addEventListener('ended', onEnded);
+
+      function tick() {
+        raf = null;
+        if (done) { return; }
+        if (!isCurrent(tk)) { holdCancel(); return; }
+        if (v.currentTime >= holdAt || v.ended) { finish(); return; }
+        raf = requestAnimationFrame(tick);
+      }
+      raf = requestAnimationFrame(tick);
+    });
+  }
+
+  /* ─────────────────────────── controller UI ─────────────────────────── */
+
+  function setCapsule(index) {
+    controller.style.setProperty('--cap-left', POS[index].left);
+    controller.style.setProperty('--cap-width', POS[index].width);
+    if (index > 0) { controller.classList.add('hl'); }
+    else { controller.classList.remove('hl'); }
+  }
+
+  function canHighlight() {
+    return sceneState === 'base' && !inTransition;
+  }
+
+  function pairReady(branch) {
+    return CLIPS[branch].fwd.ready && CLIPS[branch].rev.ready &&
+           !CLIPS[branch].fwd.failed && !CLIPS[branch].rev.failed;
+  }
+
+  function setOptionAvailability() {
+    var n, br, btn;
+    for (n = 0; n < BRANCHES.length; n++) {
+      br = BRANCHES[n];
+      btn = buttons[br];
+      if (sceneState === 'base' && !inTransition && pairReady(br)) {
+        btn.disabled = false;
+        btn.removeAttribute('aria-disabled');
+        btn.removeAttribute('aria-hidden');
+        btn.removeAttribute('tabindex');
+      } else if (sceneState === 'base') {
+        btn.disabled = true;
+        btn.setAttribute('aria-disabled', 'true');
+        btn.removeAttribute('aria-hidden');
+        btn.removeAttribute('tabindex');
+      }
+    }
+  }
+
+  function disableAllButtons() {
+    var n;
+    for (n = 0; n < buttonList.length; n++) {
+      buttonList[n].disabled = true;
+      buttonList[n].setAttribute('aria-disabled', 'true');
+    }
+  }
+
+  function otherButtons(branch) {
+    var out = [], n;
+    for (n = 0; n < buttonList.length; n++) {
+      if (buttonList[n].getAttribute('data-branch') !== branch) { out.push(buttonList[n]); }
+    }
+    return out;
+  }
+
+  /* measure first, then mutate — one style recalc for the whole collapse */
+  function applyCollapse(branch, btn) {
+    var cellRect = btn.getBoundingClientRect();
+    var ghostRect = capGhost.getBoundingClientRect();
+    var dx = (ghostRect.left + ghostRect.width / 2) - (cellRect.left + cellRect.width / 2);
+    var dy = (ghostRect.top + ghostRect.height / 2) - (cellRect.top + cellRect.height / 2);
+
+    var others = otherButtons(branch), n;
+    for (n = 0; n < others.length; n++) { others[n].classList.add('is-dim'); }
+    labelCell.classList.add('is-dim');
+
+    btn.classList.remove('is-dim');
+    btn.classList.add('is-active');
+    btn.style.transform = 'translate(' + Math.round(dx) + 'px, ' + Math.round(dy) + 'px)';
+
+    /* rear fade is applied in the SAME recalc; its 650ms CSS delay does the waiting */
+    controller.classList.remove('restoring', 'hl');
+    controller.classList.add('collapsed', 'rear-hidden');
+  }
+
+  function applyExpand(branch, btn, tk) {
+    controller.classList.remove('collapsed', 'rear-hidden');
+    controller.classList.add('restoring');
+
+    btn.classList.remove('is-active');
+    btn.style.transform = '';
+    btn.classList.add('reset-out');
+
+    var others = otherButtons(branch), n;
+    for (n = 0; n < others.length; n++) {
+      others[n].classList.remove('is-dim');
+      others[n].removeAttribute('aria-hidden');
+      others[n].removeAttribute('tabindex');
+    }
+    labelCell.classList.remove('is-dim');
+
+    if (restoreTimer !== null) { clearTimeout(restoreTimer); }
+    restoreTimer = setTimeout(function () {
+      restoreTimer = null;
+      if (!isCurrent(tk)) { return; }
+      btn.classList.remove('is-reset', 'reset-out');
+      btn.textContent = LABELS[branch];
+      btn.removeAttribute('aria-label');
+    }, 320);
+  }
+
+  function applySelected(branch, btn, hadFocus) {
+    var others = otherButtons(branch), n;
+    for (n = 0; n < others.length; n++) {
+      others[n].disabled = true;
+      others[n].setAttribute('aria-disabled', 'true');
+      others[n].setAttribute('aria-hidden', 'true');
+      others[n].setAttribute('tabindex', '-1');
+    }
+    btn.textContent = 'Reset';
+    btn.setAttribute('aria-label', 'Reset to the base scene');
+    btn.classList.add('is-reset');
+    btn.disabled = false;
+    btn.removeAttribute('aria-disabled');
+    btn.removeAttribute('aria-hidden');
+    btn.removeAttribute('tabindex');
+    if (hadFocus) { focusSafely(btn); }
+  }
+
+  function focusSafely(el) {
+    try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+  }
+
+  function clearPendingTimers() {
+    if (titleTimer !== null) { clearTimeout(titleTimer); titleTimer = null; }
+    if (restoreTimer !== null) { clearTimeout(restoreTimer); restoreTimer = null; }
+    if (holdCancel) { holdCancel(); }
+    if (activeStarter) { activeStarter.cancel(); activeStarter = null; }
+  }
+
+  function showNotice(msg) {
+    noticeText.textContent = msg;
+    notice.hidden = false;
+  }
+  function hideNotice() {
+    notice.hidden = true;
+    noticeText.textContent = '';
+  }
+
+  /* ─────────────────────────── transitions ─────────────────────────── */
+
+  function runTransition(branch, dir, tk, btn, hadFocus) {
+    var clip = CLIPS[branch][dir];
+    var video = clip.el;
+    var starter = null;
+
+    pauseAllExcept(visibleVideo);
+
+    rewindToZero(video)
+      .then(function () {
+        if (!isCurrent(tk)) { throw STALE; }
+        starter = new ClipStarter(video, tk);
+        activeStarter = starter;
+        return starter.start();
+      })
+      .then(function () {
+        if (!isCurrent(tk)) { throw STALE; }
+        activeStarter = null;
+
+        /* atomic swap — the previous frame stayed put until right now */
+        showOnly(video);
+
+        if (dir === 'fwd') {
+          var delay = Math.min(durationOf(clip) * 0.12, 0.9) * 1000;
+          if (titleTimer !== null) { clearTimeout(titleTimer); }
+          titleTimer = setTimeout(function () {
+            titleTimer = null;
+            if (isCurrent(tk)) { stage.classList.add('title-hidden'); }
+          }, delay);
+        }
+
+        return waitForHold(clip, tk);
+      })
+      .then(function () {
+        if (!isCurrent(tk)) { return; }
+        if (dir === 'fwd') { commitForward(branch, btn, hadFocus); }
+        else { commitReverse(branch, btn, hadFocus); }
+      })
+      .then(null, function (err) {
+        if (err === STALE || !isCurrent(tk)) { return; }
+        handleFailure(branch, dir, btn, hadFocus, err);
+      });
+  }
+
+  function commitForward(branch, btn, hadFocus) {
+    activeStarter = null;
+    sceneState = branch;
+    inTransition = false;
+    applySelected(branch, btn, hadFocus);
+    announce(LABELS[branch] + ' state selected. Reset returns to the base scene.');
+  }
+
+  function commitReverse(branch, btn, hadFocus) {
+    activeStarter = null;
+    sceneState = 'base';
+    inTransition = false;
+
+    controller.classList.remove('restoring');
+    btn.classList.remove('is-reset', 'reset-out', 'is-active');
+    btn.style.transform = '';
+    btn.textContent = LABELS[branch];
+    btn.removeAttribute('aria-label');
+
+    setOptionAvailability();
+    stage.classList.remove('title-hidden');
+    setCapsule(focusIndex || hoverIndex || 0);
+
+    announce('Base scene restored.');
+    if (hadFocus) { focusSafely(btn); }
+  }
+
+  function beginForward(branch, btn) {
+    var hadFocus = (document.activeElement === btn);
+    hideNotice();
+    token++;
+    var tk = token;
+    lastAttempt = { branch: branch, dir: 'fwd', btn: btn, hadFocus: hadFocus };
+    clearPendingTimers();
+    disableAllButtons();
+    applyCollapse(branch, btn);
+    announce('Transitioning to the ' + LABELS[branch] + ' state.');
+    runTransition(branch, 'fwd', tk, btn, hadFocus);
+  }
+
+  function beginReverse(branch, btn) {
+    var hadFocus = (document.activeElement === btn);
+    hideNotice();
+    token++;
+    var tk = token;
+    lastAttempt = { branch: branch, dir: 'rev', btn: btn, hadFocus: hadFocus };
+    clearPendingTimers();
+    disableAllButtons();
+    /* clip and bar expansion run in parallel — no waiting */
+    applyExpand(branch, btn, tk);
+    announce('Returning to the base scene.');
+    runTransition(branch, 'rev', tk, btn, hadFocus);
+  }
+
+  /* ─────────────────────────── failure recovery ─────────────────────────── */
+
+  function restoreBaseUI(branch, btn) {
+    var tk = token;
+    controller.classList.remove('collapsed', 'rear-hidden');
+    controller.classList.add('restoring');
+    btn.classList.remove('is-active', 'is-reset', 'reset-out');
+    btn.style.transform = '';
+    btn.textContent = LABELS[branch];
+    btn.removeAttribute('aria-label');
+    var n, all = buttonList;
+    for (n = 0; n < all.length; n++) {
+      all[n].classList.remove('is-dim');
+      all[n].removeAttribute('aria-hidden');
+      all[n].removeAttribute('tabindex');
+    }
+    labelCell.classList.remove('is-dim');
+    stage.classList.remove('title-hidden');
+    setOptionAvailability();
+    setCapsule(0);
+    if (restoreTimer !== null) { clearTimeout(restoreTimer); }
+    restoreTimer = setTimeout(function () {
+      restoreTimer = null;
+      if (tk === token) { controller.classList.remove('restoring'); }
+    }, 1100);
+  }
+
+  function restoreSelectedUI(branch, btn) {
+    controller.classList.remove('restoring');
+    applyCollapse(branch, btn);
+    btn.classList.add('is-reset');
+    btn.textContent = 'Reset';
+    btn.setAttribute('aria-label', 'Reset to the base scene');
+    stage.classList.add('title-hidden');
+    var others = otherButtons(branch), n;
+    for (n = 0; n < others.length; n++) {
+      others[n].disabled = true;
+      others[n].setAttribute('aria-disabled', 'true');
+      others[n].setAttribute('aria-hidden', 'true');
+      others[n].setAttribute('tabindex', '-1');
+    }
+    btn.disabled = false;
+    btn.removeAttribute('aria-disabled');
+  }
+
+  function handleFailure(branch, dir, btn, hadFocus, err) {
+    clearPendingTimers();
+    activeStarter = null;
+    inTransition = false;
+
+    if (dir === 'fwd') {
+      sceneState = 'base';
+      restoreBaseUI(branch, btn);
+    } else {
+      sceneState = branch;
+      restoreSelectedUI(branch, btn);
+    }
+    if (hadFocus) { focusSafely(btn); }
+
+    showNotice(dir === 'fwd'
+      ? 'The ' + LABELS[branch] + ' transition could not play. The scene is unchanged.'
+      : 'The reset transition could not play. The ' + LABELS[branch] + ' state is still showing.');
+    announce('Transition failed. The scene did not change. A retry control is available.');
+  }
+
+  retryBtn.addEventListener('click', function () {
+    if (inTransition || !lastAttempt) { return; }
+    var a = lastAttempt;
+    if (a.dir === 'fwd') {
+      if (sceneState !== 'base' || !pairReady(a.branch)) { return; }
+      inTransition = true;
+      beginForward(a.branch, a.btn);
+    } else {
+      if (sceneState !== a.branch) { return; }
+      inTransition = true;
+      beginReverse(a.branch, a.btn);
+    }
+  });
+
+  /* ─────────────────────────── input ─────────────────────────── */
+
+  function onCellClick(e) {
+    var btn = e.currentTarget;
+    if (inTransition || btn.disabled) { return; }
+    var branch = btn.getAttribute('data-branch');
+
+    if (sceneState === 'base') {
+      if (!pairReady(branch)) { return; }
+      inTransition = true;           /* synchronous lock, before any await */
+      beginForward(branch, btn);
+    } else if (sceneState === branch) {
+      inTransition = true;
+      beginReverse(branch, btn);
+    }
+    /* branch-to-branch is not a valid flow — reset must run first */
+  }
+
+  (function bindCells() {
+    var n, btn, idx;
+    for (n = 0; n < buttonList.length; n++) {
+      btn = buttonList[n];
+      idx = parseInt(btn.getAttribute('data-index'), 10);
+      btn.addEventListener('click', onCellClick);
+      (function (index, el) {
+        el.addEventListener('pointerenter', function () {
+          hoverIndex = index;
+          if (canHighlight()) { setCapsule(index); }
+        });
+        el.addEventListener('focus', function () {
+          focusIndex = index;
+          if (canHighlight()) { setCapsule(index); }
+        });
+        el.addEventListener('blur', function () {
+          if (focusIndex === index) { focusIndex = 0; }
+          if (canHighlight()) { setCapsule(focusIndex || hoverIndex || 0); }
+        });
+      })(idx, btn);
+    }
+  })();
+
+  controller.addEventListener('pointerenter', function () {
+    controllerRect = controller.getBoundingClientRect();
+  });
+  controller.addEventListener('pointerleave', function () {
+    hoverIndex = 0;
+    if (canHighlight()) { setCapsule(focusIndex || 0); }
+  });
+  controller.addEventListener('pointermove', function (e) {
+    if (!controllerRect) { controllerRect = controller.getBoundingClientRect(); }
+    var r = controllerRect;
+    if (!r.width || !r.height) { return; }
+    var gx = ((e.clientX - r.left) / r.width) * 100;
+    var gy = ((e.clientY - r.top) / r.height) * 100;
+    if (glassRaf !== null) { return; }
+    glassRaf = requestAnimationFrame(function () {
+      glassRaf = null;
+      controller.style.setProperty('--glass-x', gx.toFixed(2) + '%');
+      controller.style.setProperty('--glass-y', gy.toFixed(2) + '%');
+    });
+  });
+
+  window.addEventListener('resize', function () {
+    controllerRect = null;
+  });
+
+  /* ─────────────────────────── readiness ─────────────────────────── */
+
+  function primeBaseFrame() {
+    if (basePrimed) { return; }
+    var clip = CLIPS.colorway.fwd;
+    if (!clip.ready) { return; }
+    basePrimed = true;
+    try { clip.el.pause(); } catch (e) {}
+    if (clip.el.currentTime > 0.001) {
+      try { clip.el.currentTime = 0; } catch (e) {}
+    }
+    showOnly(clip.el);   /* base scene = video-1 parked at frame 0 */
+  }
+
+  function onClipReady(clip) {
+    if (clip.ready) { return; }
+    clip.ready = true;
+    primeBaseFrame();
+    setOptionAvailability();
+
+    var n, all = true;
+    for (n = 0; n < allClips.length; n++) {
+      if (!allClips[n].ready) { all = false; break; }
+    }
+    if (all && !announcedReady) {
+      announcedReady = true;
+      announce('All scene transitions are ready.');
+    }
+  }
+
+  function onClipError(clip) {
+    clip.failed = true;
+    clip.ready = false;
+    setOptionAvailability();
+    announce('The ' + LABELS[clip.branch] + ' transition could not load.');
+  }
+
+  (function watchReadiness() {
+    var n, clip;
+    announce('Loading scene transitions.');
+    for (n = 0; n < allClips.length; n++) {
+      clip = allClips[n];
+      (function (c) {
+        /* cached media may never fire loadeddata again — check up front too */
+        if (c.el.readyState >= 2) { onClipReady(c); }
+        c.el.addEventListener('loadeddata', function () { onClipReady(c); });
+        c.el.addEventListener('error', function () { onClipError(c); });
+        c.el.addEventListener('canplay', function () { onClipReady(c); });
+      })(clip);
+    }
+  })();
+
+  setCapsule(0);
+  setOptionAvailability();
+})();
+</script>
 </body>
 </html>
