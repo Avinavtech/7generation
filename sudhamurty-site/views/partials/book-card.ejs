@@ -1,0 +1,11 @@
+<% const meta = [book.age ? book.age + ' years' : '', book.type, book.genre, book.language].filter(Boolean); %>
+<article class="book-card">
+  <a class="book-card-cover" href="<%= bookUrl(book) %>" tabindex="-1" aria-hidden="true"><%- include('cover', { book }) %></a>
+  <div class="book-card-body">
+    <p class="book-meta"><%= meta.join(' | ') %></p>
+    <h3 class="book-card-title"><a href="<%= bookUrl(book) %>"><%= book.title %></a></h3>
+    <% if (book.excerpt) { %><p class="book-card-excerpt"><%= book.excerpt %></p><% } %>
+    <% if (book.credit) { %><p class="book-credit"><%= book.credit %></p><% } %>
+    <a class="learn-more" href="<%= bookUrl(book) %>">Learn more<span class="sr-only"> about <%= book.title %></span></a>
+  </div>
+</article>

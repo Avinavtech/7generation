@@ -1,0 +1,42 @@
+<%- include('_top') %>
+<div class="a-head"><h1><%= r.label %></h1><a class="btn" href="/admin/<%= key %>/new<%= f.audience ? '?audience=' + f.audience : '' %>">+ New <%= r.singular.toLowerCase() %></a></div>
+<form class="a-toolbar" method="get">
+  <% if (r.search) { %><input type="search" name="q" value="<%= f.q || '' %>" placeholder="Search <%= r.label.toLowerCase() %>…"><% } %>
+  <% (r.filters || []).forEach(flt => { %>
+    <select name="<%= flt.name %>" onchange="this.form.submit()"><option value=""><%= flt.label %></option><% flt.options.forEach(([v, l]) => { %><option value="<%= v %>" <%= f[flt.name] === v ? 'selected' : '' %>><%= l %></option><% }) %></select>
+  <% }) %>
+  <button class="btn btn-soft">Search</button>
+  <span class="muted small"><%= total %> total</span>
+</form>
+<% if (rows.length) { %>
+<div class="panel no-pad">
+<table class="table">
+  <thead><tr><% r.columns.forEach(c => { const fd = r.fields.find(x => x.name === c); %><th><%= c === 'audience' ? 'Section' : fd ? fd.label.replace(/ \(.*\)$/, '') : c %></th><% }) %><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach(row => { %>
+    <tr>
+      <% r.columns.forEach(c => { const fd = r.fields.find(x => x.name === c) || {}; %>
+        <td>
+          <% if (fd.type === 'image') { %><% if (row[c]) { %><img class="thumb" src="<%= row[c] %>" alt=""><% } else { %><span class="cover-fallback-sm">none</span><% } %>
+          <% } else if (c === 'audience') { %><span class="tag <%= row[c] %>"><%= row[c] === 'children' ? 'Children' : 'Adult' %></span>
+          <% } else if (fd.type === 'checkbox') { %><span class="pill <%= row[c] ? 'on' : '' %>"><%= row[c] ? 'Yes' : 'No' %></span>
+          <% } else if (c === 'template') { %><%= row[c] === 'legal' ? 'Text page' : 'Story page' %>
+          <% } else if (c === 'title') { %><a href="/admin/<%= key %>/<%= row.id %>/edit"><strong><%= row[c] %></strong></a>
+          <% } else { %><%= row[c] %><% } %>
+        </td>
+      <% }) %>
+      <td><div class="actions">
+        <% if (r.publicUrl) { %><a href="<%= r.publicUrl(row) %>" target="_blank">View</a><% } %>
+        <a href="/admin/<%= key %>/<%= row.id %>/edit">Edit</a>
+        <form method="post" action="/admin/<%= key %>/<%= row.id %>/delete" data-confirm="Delete “<%= row.title %>”? This cannot be undone."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="linkish danger">Delete</button></form>
+      </div></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<% if (pages > 1) { const q = (p) => '?' + new URLSearchParams({ ...query, page: p }).toString(); %>
+<nav class="pager"><% for (let i = 1; i <= pages; i++) { %><% if (i === page) { %><span class="current"><%= i %></span><% } else { %><a href="<%= q(i) %>"><%= i %></a><% } %><% } %></nav>
+<% } %>
+<% } else { %><div class="panel"><p class="muted">Nothing found. <a href="/admin/<%= key %>/new">Add one →</a></p></div><% } %>
+<%- include('_bottom') %>

@@ -1,0 +1,20 @@
+<%- include('partials/head') %>
+<%- include('partials/banner', { kind: 'awards', heading: site.awards_heading }) %>
+<section class="awards">
+  <div class="container">
+    <% groups.forEach(g => { %>
+      <div class="award-group">
+        <h2 class="award-category h-display"><%= g.category %></h2>
+        <div>
+          <% g.kinds.forEach(k => { %>
+            <p class="eyebrow"><%= k.kind %></p>
+            <ul class="award-cards <%= /doctor/i.test(k.kind) ? 'award-cards--blue' : '' %>">
+              <% k.items.forEach(a => { %><li class="reveal"><%= a.title %></li><% }) %>
+            </ul>
+          <% }) %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+<%- include('partials/foot') %>

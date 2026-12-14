@@ -1,0 +1,11 @@
+<% const socials = [['instagram', 'Instagram'], ['x', 'X'], ['linkedin', 'LinkedIn'], ['youtube', 'YouTube']].filter(([k]) => site[k]); %>
+<% if (socials.length) { %>
+<section class="follow" aria-labelledby="follow-heading">
+  <div class="follow-ornament" aria-hidden="true"></div>
+  <h2 id="follow-heading" class="follow-heading"><%= site.follow_heading || 'Follow' %></h2>
+  <div class="follow-dog" aria-hidden="true"></div>
+  <ul class="follow-links">
+    <% socials.forEach(([k, label]) => { %><li><a href="<%= site[k] %>" target="_blank" rel="noopener"><%= label %></a></li><% }) %>
+  </ul>
+</section>
+<% } %>

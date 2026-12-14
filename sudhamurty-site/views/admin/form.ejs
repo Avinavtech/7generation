@@ -1,0 +1,14 @@
+<%- include('_top') %>
+<div class="a-head"><h1><%= isNew ? 'New ' + r.singular.toLowerCase() : 'Edit ' + r.singular.toLowerCase() %></h1>
+  <div class="actions"><% if (!isNew && r.publicUrl) { %><a href="<%= r.publicUrl(row) %>" target="_blank">View on site ↗</a><% } %><a href="/admin/<%= key %>">← Back</a></div></div>
+<% if (error) { %><div class="alert"><%= error %></div><% } %>
+<form class="panel a-form" method="post" enctype="multipart/form-data" data-rte-form>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% r.fields.forEach(f => { %><%- include('_field', { f, value: row[f.name] }) %><% }) %>
+  <% if (r.slugFrom) { %>
+    <div class="field"><label for="f-slug">Web address</label><div class="slug-row"><span class="muted"><%= r.slugPrefix ? r.slugPrefix(row) : '/' + key + '/' %></span><input id="f-slug" name="slug" value="<%= row.slug || '' %>" placeholder="made from the title if left empty"></div>
+    <% if (!isNew) { %><p class="hint">Changing this breaks existing links to the page.</p><% } %></div>
+  <% } %>
+  <div class="form-actions sticky"><button class="btn">Save <%= r.singular.toLowerCase() %></button><a href="/admin/<%= key %>" class="muted">Cancel</a></div>
+</form>
+<%- include('_bottom') %>

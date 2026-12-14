@@ -1,0 +1,43 @@
+<%- include('partials/head') %>
+<%- include('partials/banner', { kind: cfg.banner, heading, quote }) %>
+<% const labels = { age: 'Age', type: 'Type', language: 'Language', genre: 'Genre' }; const qs = (extra) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries({ ...f, ...extra })) if (v && !(k === 'sort' && v === 'new') && !(k === 'page' && v === 1)) p.set(k, v); const s = p.toString(); return cfg.url + (s ? '?' + s : ''); }; const active = Object.keys(labels).filter(k => f[k]); %>
+<section class="listing">
+  <div class="container listing-grid">
+    <aside class="filters">
+      <form method="get" action="<%= cfg.url %>" class="filter-form" data-autosubmit>
+        <label class="search"><span class="sr-only">Search books</span><input type="search" name="q" value="<%= f.q %>" placeholder="Search"><button type="submit" aria-label="Search"><svg viewBox="0 0 20 20" width="16"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="1.6"/></svg></button></label>
+        <p class="filter-title">Filter by</p>
+        <% cfg.facets.forEach(col => { %>
+          <label class="select"><span class="sr-only"><%= labels[col] %></span>
+            <select name="<%= col %>"><option value=""><%= labels[col] %></option><% facets[col].forEach(v => { %><option value="<%= v %>" <%= f[col] === v ? 'selected' : '' %>><%= col === 'age' ? v + ' years' : v %></option><% }) %></select>
+          </label>
+        <% }) %>
+        <p class="filter-title">Sort by</p>
+        <label class="select"><span class="sr-only">Sort</span>
+          <select name="sort"><option value="new" <%= f.sort === 'new' ? 'selected' : '' %>>New to Old</option><option value="old" <%= f.sort === 'old' ? 'selected' : '' %>>Old to New</option><option value="az" <%= f.sort === 'az' ? 'selected' : '' %>>Title A–Z</option></select>
+        </label>
+        <noscript><button class="btn" type="submit">Apply</button></noscript>
+        <% if (active.length || f.q) { %><a class="btn btn-outline" href="<%= cfg.url %>">Clear all</a><% } %>
+      </form>
+    </aside>
+    <div class="listing-results">
+      <div class="results-bar">
+        <p><strong><%= total %></strong> <%= total === 1 ? 'book' : 'books' %><% if (f.q) { %> for “<%= f.q %>”<% } %></p>
+        <% if (active.length) { %><div class="active-filters"><% active.forEach(k => { %><a class="chip" href="<%= qs({ [k]: '', page: 1 }) %>"><%= k === 'age' ? f[k] + ' years' : f[k] %> <span aria-hidden="true">×</span><span class="sr-only">remove filter</span></a><% }) %></div><% } %>
+      </div>
+      <% if (books.length) { %>
+        <div class="book-grid"><% books.forEach(book => { %><%- include('partials/book-card', { book }) %><% }) %></div>
+        <% if (pages > 1) { %>
+        <nav class="pager" aria-label="Pages">
+          <% if (page > 1) { %><a href="<%= qs({ page: page - 1 }) %>" rel="prev">← Previous</a><% } %>
+          <% for (let i = 1; i <= pages; i++) { if (i === 1 || i === pages || Math.abs(i - page) <= 1) { %><a href="<%= qs({ page: i }) %>" class="<%= i === page ? 'current' : '' %>" <%= i === page ? 'aria-current=page' : '' %>><%= i %></a><% } else if (Math.abs(i - page) === 2) { %><span>…</span><% } } %>
+          <% if (page < pages) { %><a href="<%= qs({ page: page + 1 }) %>" rel="next">Next →</a><% } %>
+        </nav>
+        <% } %>
+      <% } else { %>
+        <div class="empty"><p>No books match these filters.</p><a class="btn" href="<%= cfg.url %>">Show all books</a></div>
+      <% } %>
+    </div>
+  </div>
+</section>
+<%- include('partials/foot') %>

@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+<% const meta = [book.age ? book.age + ' years' : '', book.type, book.genre, book.language].filter(Boolean); %>
+<section class="book-detail">
+  <div class="container">
+    <a class="back-link" href="<%= backUrl %>"><svg viewBox="0 0 40 16" width="26"><path d="M8 1 1 8l7 7M1 8h38" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> Back to <%= backLabel %></a>
+    <div class="book-detail-grid">
+      <div class="book-detail-cover"><%- include('partials/cover', { book, size: 800, eager: true }) %></div>
+      <div class="book-detail-info">
+        <% if (meta.length) { %><p class="book-meta book-meta--lg"><%= meta.join('  |  ') %></p><% } %>
+        <h1 class="book-title"><%= book.title %></h1>
+        <div class="prose"><%- book.description %></div>
+        <% if (book.credit) { %><p class="book-credit"><%= book.credit %></p><% } %>
+        <% if (editions.length) { %>
+        <div class="editions">
+          <p class="editions-label">Also available in</p>
+          <ul><% editions.forEach(e => { %><li><a href="<%= bookUrl(e) %>"><%= e.language || e.title %></a></li><% }) %></ul>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+<% if (links.length) { %>
+<section class="buy">
+  <div class="container center">
+    <h2 class="h-section">Available on</h2>
+    <div class="btn-row center"><% links.forEach(l => { %><a class="btn btn-lg" href="<%= l.url %>" target="_blank" rel="noopener"><%= l.label %></a><% }) %></div>
+    <% if (site.buy_note) { %><p class="buy-note"><%= site.buy_note %></p><% } %>
+  </div>
+</section>
+<% } %>
+<% if (more.length) { %>
+<section class="more-books">
+  <div class="container">
+    <h2 class="h-section">You may also like</h2>
+    <div class="mini-grid"><% more.forEach(b => { %><a class="mini-book" href="<%= bookUrl(b) %>"><%- include('partials/cover', { book: b, size: 240 }) %><span><%= b.title %></span></a><% }) %></div>
+  </div>
+</section>
+<% } %>
+<%- include('partials/foot') %>

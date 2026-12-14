@@ -1,0 +1,9 @@
+<%- include('partials/head') %>
+<%- include('partials/banner', { kind: 'legal', heading: page.heading || page.title }) %>
+<article class="legal">
+  <div class="container narrow">
+    <% if (page.intro) { %><div class="story-intro"><%- page.intro %></div><% } %>
+    <div class="prose"><%- page.body %></div>
+  </div>
+</article>
+<%- include('partials/foot') %>

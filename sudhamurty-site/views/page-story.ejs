@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<section class="story-hero">
+  <div class="story-hero-copy"><h1 class="h-hero"><%= page.heading || page.title %></h1></div>
+  <% if (page.hero_image) { %><figure class="story-hero-photo"><img src="<%= thumb(page.hero_image, 1200) %>" fetchpriority="high" alt="<%= page.heading || page.title %>"></figure><% } %>
+</section>
+<article class="story">
+  <div class="container">
+    <% if (page.intro) { %><p class="story-intro reveal"><%- page.intro %></p><% } %>
+    <div class="prose story-body"><%- page.body %></div>
+    <% if (page.slug === 'about') { %><p class="story-more"><a class="btn" href="/journey/">Learn more</a></p><% } %>
+  </div>
+</article>
+<%- include('partials/foot') %>

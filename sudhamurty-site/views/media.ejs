@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<%- include('partials/banner', { kind: 'media', heading: site.media_heading }) %>
+<section class="listing">
+  <div class="container listing-grid">
+    <aside class="filters">
+      <p class="filter-title">Filter by</p>
+      <div class="chip-row">
+        <% types.forEach(t => { %><a class="chip <%= type === t ? 'active' : '' %>" href="/media/?type=<%= encodeURIComponent(t) %>"><%= t %></a><% }) %>
+        <% if (type) { %><a class="chip" href="/media/">Clear all</a><% } %>
+      </div>
+    </aside>
+    <div class="media-list">
+      <% if (!items.length) { %><p class="empty">Nothing here yet.</p><% } %>
+      <% items.forEach(m => { %>
+        <article class="media-item reveal">
+          <div class="media-copy">
+            <% if (m.type) { %><p class="book-meta"><%= m.type %></p><% } %>
+            <h2 class="media-title"><% if (m.url) { %><a href="<%= m.url %>" target="_blank" rel="noopener"><%= m.title %></a><% } else { %><%= m.title %><% } %></h2>
+            <% if (m.excerpt) { %><p><%= m.excerpt %></p><% } %>
+            <% if (m.source) { %><p class="media-source"><%= m.source %></p><% } %>
+          </div>
+          <% if (m.image) { %><a class="media-thumb" href="<%= m.url || '#' %>" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="<%= thumb(m.image, 800) %>" alt="" loading="lazy"><% if (m.type === 'Video') { %><span class="play" aria-hidden="true"></span><% } %></a><% } %>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('partials/foot') %>

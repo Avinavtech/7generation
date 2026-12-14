@@ -1,0 +1,24 @@
+<%- include('_top') %>
+<h1>Welcome back</h1>
+<p class="muted">Everything on the website can be changed from here.</p>
+<div class="stat-grid">
+  <a class="stat" href="/admin/books?audience=adult"><span class="stat-num"><%= counts.adult %></span><span>Books</span></a>
+  <a class="stat" href="/admin/books?audience=children"><span class="stat-num"><%= counts.children %></span><span>Children’s books</span></a>
+  <a class="stat" href="/admin/media"><span class="stat-num"><%= counts.media %></span><span>Media</span></a>
+  <a class="stat" href="/admin/awards"><span class="stat-num"><%= counts.awards %></span><span>Awards</span></a>
+  <a class="stat" href="/admin/pages"><span class="stat-num"><%= counts.pages %></span><span>Pages</span></a>
+</div>
+<div class="quick">
+  <a class="btn" href="/admin/books/new">+ Add a book</a>
+  <a class="btn" href="/admin/books/new?audience=children">+ Add a children’s book</a>
+  <a class="btn btn-soft" href="/admin/media/new">+ Add media</a>
+  <a class="btn btn-soft" href="/admin/settings">Edit home page</a>
+</div>
+<% if (counts.nocover) { %><div class="panel"><strong><%= counts.nocover %> books have no cover image.</strong> <span class="muted">They show a simple placeholder cover until you upload one.</span></div><% } %>
+<div class="panel">
+  <h2>Recently added books</h2>
+  <table class="table"><tbody>
+    <% recent.forEach(b => { %><tr><td><% if (b.cover) { %><img class="thumb" src="<%= b.cover %>" alt=""><% } else { %><span class="cover-fallback-sm">no cover</span><% } %></td><td><strong><%= b.title %></strong><br><span class="muted small"><%= b.language %></span></td><td><span class="tag <%= b.audience %>"><%= b.audience === 'children' ? 'Children' : 'Adult' %></span></td><td class="nowrap"><a href="/admin/books/<%= b.id %>/edit">Edit</a></td></tr><% }) %>
+  </tbody></table>
+</div>
+<%- include('_bottom') %>

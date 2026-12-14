@@ -1,0 +1,44 @@
+<% const v = value == null ? '' : value; const id = 'f-' + f.name; %>
+<div class="field field-<%= f.type %>">
+<% if (f.type === 'checkbox') { %>
+  <label class="check"><input type="checkbox" name="<%= f.name %>" value="1" <%= v ? 'checked' : '' %>> <%= f.label %></label>
+<% } else { %>
+  <label for="<%= id %>"><%= f.label %><% if (f.required) { %> <span class="req">*</span><% } %></label>
+  <% if (f.type === 'textarea') { %>
+    <textarea id="<%= id %>" name="<%= f.name %>" rows="<%= f.rows || 4 %>"><%= v %></textarea>
+  <% } else if (f.type === 'html') { %>
+    <div class="rte" data-rte>
+      <div class="rte-bar">
+        <select data-block title="Paragraph style"><option value="p">Paragraph</option><option value="h2">Heading</option><option value="h3">Sub-heading</option><option value="lead">Large green text</option><option value="quote">Quote</option></select>
+        <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
+        <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
+        <button type="button" data-cmd="link" title="Link">🔗</button>
+        <button type="button" data-cmd="unlink" title="Remove link">⛓︎̸</button>
+        <button type="button" data-cmd="insertUnorderedList" title="Bullet list">•</button>
+        <button type="button" data-cmd="insertOrderedList" title="Numbered list">1.</button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="image" title="Insert photo">🖼 Photo</button>
+        <button type="button" data-cmd="deco" title="Insert small illustration">🌸 Illustration</button>
+        <span class="sep"></span>
+        <button type="button" data-cmd="source" title="Edit HTML">&lt;/&gt;</button>
+      </div>
+      <div class="rte-area" contenteditable="true" id="<%= id %>"><%- v %></div>
+      <textarea class="rte-src" name="<%= f.name %>" rows="<%= f.rows || 10 %>"><%= v %></textarea>
+    </div>
+  <% } else if (f.type === 'image') { %>
+    <div class="img-field">
+      <img class="img-preview" src="<%= v %>" alt="" <%= v ? '' : 'hidden' %>>
+      <div>
+        <input id="<%= id %>" type="file" name="<%= f.name %>" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" <%= f.required && !v ? 'required' : '' %>>
+        <% if (v) { %><label class="check small"><input type="checkbox" name="<%= f.name %>__remove" value="1"> Remove image</label><% } %>
+      </div>
+    </div>
+  <% } else if (f.type === 'select') { %>
+    <select id="<%= id %>" name="<%= f.name %>"><% f.options.forEach(([val, label]) => { %><option value="<%= val %>" <%= String(v) === val ? 'selected' : '' %>><%= label %></option><% }) %></select>
+  <% } else { %>
+    <input id="<%= id %>" type="<%= { number: 'number', date: 'date', url: 'url' }[f.type] || 'text' %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %> <%= f.list ? `list=dl-${f.name}` : '' %>>
+    <% if (f.list && typeof suggest !== 'undefined' && suggest[f.name]) { %><datalist id="dl-<%= f.name %>"><% suggest[f.name].forEach(s => { %><option value="<%= s %>"><% }) %></datalist><% } %>
+  <% } %>
+<% } %>
+<% if (f.hint) { %><p class="hint"><%= f.hint %></p><% } %>
+</div>

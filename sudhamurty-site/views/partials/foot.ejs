@@ -1,0 +1,22 @@
+</main>
+<%- include('follow') %>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="logo footer-logo" href="/">
+      <% if (site.logo) { %><img src="<%= site.logo %>" alt="<%= site.site_name %>" width="209" height="36" loading="lazy"><% } else { %><span class="logo-text"><%= site.site_name %></span><% } %>
+    </a>
+    <div class="footer-main">
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/about/">About</a><a href="/books/">Books</a><a href="/childrens-books/">Children’s Books</a><a href="/media/">Media</a><a href="/awards-recognition/">Awards &amp; Recognition</a>
+      </nav>
+      <% const legal = footerPages(); if (legal.length) { %>
+      <nav class="footer-legal" aria-label="Legal"><% legal.forEach(p => { %><a href="/<%= p.slug %>/"><%= p.title %></a><% }) %></nav>
+      <% } %>
+      <p class="copyright"><%= (site.footer_copyright || '').replace('{year}', new Date().getFullYear()) %></p>
+      <% if (site.footer_credit) { %><p class="credit"><%- site.footer_credit %></p><% } %>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

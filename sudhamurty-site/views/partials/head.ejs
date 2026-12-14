@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <% const pageTitle = title ? `${title} | Sudha Murty` : (site.seo_title || 'Sudha Murty'); const desc = description || site.meta_description; %>
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= desc %>">
+  <% if (baseUrl) { %><link rel="canonical" href="<%= baseUrl + path %>"><% } %>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= pageTitle %>">
+  <meta property="og:description" content="<%= desc %>">
+  <% if (ogImage) { %><meta property="og:image" content="<%= (baseUrl || '') + ogImage %>"><% } %>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#869C47">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&family=Work+Sans:wght@400;500&family=Zilla+Slab:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="<%= bodyClass %>">
+<a class="skip-link" href="#main">Skip to content</a>
+<% const nav = (href, label) => { const on = path === href || path === href.slice(0, -1) || (href === '/books/' && path.startsWith('/adult-books')) || (href === '/childrens-books/' && path.startsWith('/children-books')) || (href === '/about/' && path.startsWith('/journey')); return `<a href="${href}"${on ? ' class="active" aria-current="page"' : ''}>${label}</a>`; }; %>
+<header class="site-header">
+  <div class="header-inner">
+    <nav class="nav nav-left" aria-label="Main">
+      <%- nav('/about/', 'About') %><%- nav('/books/', 'Books') %><%- nav('/childrens-books/', 'Children’s Books') %>
+    </nav>
+    <a class="logo" href="/" aria-label="<%= site.site_name %> — home">
+      <% if (site.logo) { %><img src="<%= site.logo %>" alt="<%= site.site_name %>" width="209" height="36"><% } else { %><span class="logo-text"><%= site.site_name %></span><% } %>
+    </a>
+    <nav class="nav nav-right" aria-label="Secondary">
+      <%- nav('/media/', 'Media') %><%- nav('/awards-recognition/', 'Awards &amp; Recognition') %>
+    </nav>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <%- nav('/about/', 'About') %><%- nav('/books/', 'Books') %><%- nav('/childrens-books/', 'Children’s Books') %><%- nav('/media/', 'Media') %><%- nav('/awards-recognition/', 'Awards &amp; Recognition') %>
+  </nav>
+</header>
+<main id="main">

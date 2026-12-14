@@ -1,0 +1,64 @@
+<%- include('partials/head') %>
+<% const ht = site.hero_title || ''; const oi = ht.indexOf('o', 1); %>
+<section class="hero">
+  <div class="hero-bird" aria-hidden="true"></div>
+  <div class="hero-leaf" aria-hidden="true"></div>
+  <div class="hero-cloud hero-cloud--l" aria-hidden="true"></div>
+  <div class="hero-cloud hero-cloud--r" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1 class="hero-title"><% if (oi > -1) { %><%= ht.slice(0, oi) %><span class="flower-o">o</span><%= ht.slice(oi + 1) %><% } else { %><%= ht %><% } %></h1>
+    <p class="hero-sub"><%= site.hero_subtitle %></p>
+  </div>
+  <div class="hero-dog" aria-hidden="true"></div>
+</section>
+
+<% if (site.latest_title) { %>
+<section class="latest">
+  <div class="container latest-grid">
+    <div class="latest-art reveal"><% if (site.latest_image) { %><img src="<%= thumb(site.latest_image, 800) %>" alt="<%= site.latest_title %>" loading="lazy"><% } %></div>
+    <div class="latest-copy reveal">
+      <p class="eyebrow"><%= site.latest_label %></p>
+      <h2 class="h-display"><%= site.latest_title %></h2>
+      <% if (latestLinks.length) { %><p class="latest-links"><% latestLinks.forEach((l, i) => { %><%- i ? '<span aria-hidden="true"> | </span>' : '' %><a href="<%= l.url %>"><%= l.label %></a><% }) %></p><% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (childrenBooks.length) { %>
+<section class="shelf shelf--children">
+  <div class="container shelf-grid">
+    <div class="shelf-intro reveal">
+      <h2 class="h-display"><%= site.children_heading %></h2>
+      <div class="shelf-deco shelf-deco--sweets" aria-hidden="true"></div>
+      <% if (site.children_quote) { %><p class="shelf-quote"><%= site.children_quote %></p><% } %>
+    </div>
+    <%- include('partials/carousel', { books: childrenBooks, viewAll: '/childrens-books/', label: site.children_heading }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (bestsellers.length) { %>
+<section class="shelf shelf--bestsellers">
+  <div class="container shelf-grid">
+    <div class="shelf-intro reveal">
+      <h2 class="h-display"><%= site.bestsellers_heading %></h2>
+      <div class="shelf-deco shelf-deco--glasses" aria-hidden="true"></div>
+    </div>
+    <%- include('partials/carousel', { books: bestsellers, viewAll: '/books/', label: site.bestsellers_heading }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (site.about_teaser) { %>
+<section class="about-teaser">
+  <div class="container about-teaser-grid">
+    <figure class="zigzag-photo reveal"><% if (site.about_teaser_image) { %><img src="<%= thumb(site.about_teaser_image, 800) %>" alt="Sudha Murty" loading="lazy"><% } %></figure>
+    <div class="about-teaser-copy reveal">
+      <p><%- site.about_teaser %></p>
+      <a class="btn" href="/about/"><%= site.about_button || 'Know more' %></a>
+    </div>
+  </div>
+</section>
+<% } %>
+<%- include('partials/foot') %>
