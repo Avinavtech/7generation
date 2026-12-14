@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
+    "build": "node -e \"console.log('No build step needed')\"",
     "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
     "import": "node --disable-warning=ExperimentalWarning scripts/import-wordpress.js"
   },

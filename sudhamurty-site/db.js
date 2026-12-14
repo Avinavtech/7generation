@@ -6,6 +6,16 @@ const bcrypt = require('bcryptjs');
 
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(DATA_DIR, 'uploads');
+
+// First start on a new server: if the data folder is empty and the deploy package
+// carries a seed-data/ folder (database + images from the import), copy it in.
+// Later deploys never overwrite an existing database.
+const SEED_DIR = process.env.SEED_DIR || path.join(__dirname, 'seed-data');
+if (!fs.existsSync(path.join(DATA_DIR, 'site.db')) && fs.existsSync(path.join(SEED_DIR, 'site.db'))) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.cpSync(SEED_DIR, DATA_DIR, { recursive: true });
+  console.log(`[site] Copied initial content from ${SEED_DIR} to ${DATA_DIR}`);
+}
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const db = new DatabaseSync(path.join(DATA_DIR, 'site.db'));
