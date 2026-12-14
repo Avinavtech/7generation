@@ -1,0 +1,29 @@
+<%- include('_top') %>
+<div class="a-head"><h1><%= r.label %></h1><a class="btn" href="/admin/<%= key %>/new">+ New <%= r.singular.toLowerCase() %></a></div>
+<% if (rows.length) { %>
+<div class="panel no-pad">
+<table class="table">
+  <thead><tr><% r.columns.forEach(c => { const f = r.fields.find(x => x.name === c); %><th><%= f ? f.label : c %></th><% }) %><th></th></tr></thead>
+  <tbody>
+  <% rows.forEach(row => { %>
+    <tr>
+      <% r.columns.forEach(c => { const f = r.fields.find(x => x.name === c) || {}; %>
+        <td>
+          <% if (f.type === 'image') { %><% if (row[c]) { %><img class="thumb" src="<%= row[c] %>" alt=""><% } %>
+          <% } else if (f.type === 'checkbox') { %><span class="pill <%= row[c] ? 'on' : '' %>"><%= row[c] ? 'Yes' : 'No' %></span>
+          <% } else if (f.type === 'date') { %><%= fmtDate(row[c]) %>
+          <% } else { %><%= row[c] %><% } %>
+        </td>
+      <% }) %>
+      <td><div class="actions">
+        <% if (r.publicUrl) { %><a href="<%= r.publicUrl(row) %>" target="_blank">View</a><% } %>
+        <a href="/admin/<%= key %>/<%= row.id %>/edit">Edit</a>
+        <form method="post" action="/admin/<%= key %>/<%= row.id %>/delete" data-confirm="Delete this <%= r.singular.toLowerCase() %>? This cannot be undone."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="linkish danger">Delete</button></form>
+      </div></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<% } else { %><div class="panel"><p class="muted">Nothing here yet. <a href="/admin/<%= key %>/new">Add the first one →</a></p></div><% } %>
+<%- include('_bottom') %>

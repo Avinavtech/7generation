@@ -1,0 +1,18 @@
+<%- include('_top') %>
+<div class="a-head"><h1>Messages</h1></div>
+<% if (messages.length) { %>
+  <% messages.forEach(m => { %>
+    <div class="panel msg <%= m.is_read ? '' : 'unread' %>">
+      <div class="msg-head">
+        <div><strong><%= m.name %></strong> · <a href="mailto:<%= m.email %>"><%= m.email %></a><br><span class="muted small"><%= fmtDate(m.created_at) %></span></div>
+        <div class="actions">
+          <form method="post" action="/admin/messages/<%= m.id %>/read"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="linkish"><%= m.is_read ? 'Mark unread' : 'Mark read' %></button></form>
+          <form method="post" action="/admin/messages/<%= m.id %>/delete" data-confirm="Delete this message?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="linkish danger">Delete</button></form>
+        </div>
+      </div>
+      <% if (m.subject) { %><h3><%= m.subject %></h3><% } %>
+      <p class="pre"><%= m.message %></p>
+    </div>
+  <% }) %>
+<% } else { %><div class="panel"><p class="muted">No messages yet. Messages from the Contact page appear here.</p></div><% } %>
+<%- include('_bottom') %>

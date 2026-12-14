@@ -1,0 +1,12 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { kicker: 'Recognition', heading: 'Awards & Honours', sub: null }) %>
+<section class="section">
+  <div class="container narrow">
+    <% if (awards.length) { %>
+    <ol class="timeline">
+      <% awards.forEach(a => { %><li><span class="award-year"><%= a.year %></span><div><h3><%= a.title %></h3><% if (a.description) { %><p><%= a.description %></p><% } %></div></li><% }) %>
+    </ol>
+    <% } else { %><p class="empty">Nothing here yet.</p><% } %>
+  </div>
+</section>
+<%- include('partials/foot') %>

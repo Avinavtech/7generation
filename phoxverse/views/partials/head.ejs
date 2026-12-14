@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? title + ' — ' + site.site_name : site.site_name + ' — ' + site.tagline %></title>
+  <meta name="description" content="<%= typeof description !== 'undefined' ? description : site.tagline %>">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3c-6 8-6 16 0 20 6-4 6-12 0-20z" fill="currentColor"/><path d="M5 26c4-2 7-2 11 0 4-2 7-2 11 0" stroke="currentColor" stroke-width="2" fill="none"/></svg></span>
+      <span class="brand-name"><%= site.site_name %></span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav">
+      <% const links = [['/', 'Home'], ['/about', 'About'], ['/books', 'Books'], ['/posts', 'Posts'], ['/gallery', 'Gallery'], ['/awards', 'Awards'], ['/contact', 'Contact']]; %>
+      <% links.forEach(([href, label]) => { const active = href === '/' ? path === '/' : path.startsWith(href); %>
+        <a href="<%= href %>" class="<%= active ? 'active' : '' %>"><%= label %></a>
+      <% }) %>
+      <% if (isAdmin) { %><a href="/admin" class="nav-admin">Admin</a><% } %>
+    </nav>
+  </div>
+</header>
+<main>

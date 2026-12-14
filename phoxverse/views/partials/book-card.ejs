@@ -1,0 +1,8 @@
+<a class="book-card" href="/books/<%= book.slug %>">
+  <div class="book-cover"><% if (book.cover) { %><img src="<%= book.cover %>" alt="Cover of <%= book.title %>" loading="lazy"><% } else { %><div class="cover-fallback"><%= book.title %></div><% } %></div>
+  <div class="book-meta">
+    <% if (book.genre) { %><span class="tag"><%= book.genre %></span><% } %>
+    <h3><%= book.title %></h3>
+    <% if (book.subtitle) { %><p class="muted"><%= book.subtitle %></p><% } %>
+  </div>
+</a>

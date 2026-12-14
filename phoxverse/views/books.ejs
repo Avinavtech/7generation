@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { kicker: 'Bookshelf', heading: 'Books', sub: 'Novels, stories and essays for readers of every age.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (genres.length > 1) { %>
+    <div class="filters">
+      <a href="/books" class="chip <%= !genre ? 'active' : '' %>">All</a>
+      <% genres.forEach(g => { %><a href="/books?genre=<%= encodeURIComponent(g) %>" class="chip <%= genre === g ? 'active' : '' %>"><%= g %></a><% }) %>
+    </div>
+    <% } %>
+    <% if (books.length) { %>
+      <div class="book-grid book-grid-lg"><% books.forEach(book => { %><%- include('partials/book-card', { book }) %><% }) %></div>
+    <% } else { %><p class="empty">No books yet.</p><% } %>
+  </div>
+</section>
+<%- include('partials/foot') %>

@@ -1,0 +1,21 @@
+<%- include('_top') %>
+<div class="a-head"><h1>Settings</h1></div>
+<form class="a-form" method="post" action="/admin/settings" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% groups.forEach(g => { %>
+    <div class="panel"><h2><%= g.group %></h2>
+      <% g.fields.forEach(f => { %><%- include('_field', { f, value: values[f.name] }) %><% }) %>
+    </div>
+  <% }) %>
+  <div class="form-actions sticky"><button class="btn">Save settings</button></div>
+</form>
+<form class="panel a-form" id="login" method="post" action="/admin/password">
+  <h2>Admin login</h2>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="field"><label>Username</label><input name="username" value="<%= values.admin_user %>" autocomplete="username"></div>
+  <div class="field"><label>New password</label><input name="password" type="password" autocomplete="new-password" placeholder="Leave empty to keep the current one"></div>
+  <div class="field"><label>Confirm new password</label><input name="confirm" type="password" autocomplete="new-password"></div>
+  <div class="field"><label>Current password <span class="req">*</span></label><input name="current" type="password" required autocomplete="current-password"></div>
+  <div class="form-actions"><button class="btn">Update login</button></div>
+</form>
+<%- include('_bottom') %>

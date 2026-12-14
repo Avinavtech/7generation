@@ -1,0 +1,20 @@
+<%- include('partials/head') %>
+<article class="section post-detail">
+  <div class="container narrow">
+    <a class="back-link" href="/posts">← All posts</a>
+    <div class="post-meta"><% if (post.category) { %><span class="tag"><%= post.category %></span><% } %><time><%= fmtDate(post.published_at) %></time><% if (!post.published) { %><span class="tag tag-warn">Draft</span><% } %></div>
+    <h1><%= post.title %></h1>
+    <% if (post.excerpt) { %><p class="lead"><%= post.excerpt %></p><% } %>
+  </div>
+  <% if (post.cover) { %><div class="container post-cover"><img src="<%= post.cover %>" alt=""></div><% } %>
+  <div class="container narrow"><div class="prose"><%- md(post.body) %></div></div>
+</article>
+<% if (recent.length) { %>
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head"><div><p class="kicker">Journal</p><h2>More posts</h2></div></div>
+    <div class="post-grid"><% recent.forEach(p => { %><%- include('partials/post-card', { post: p }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+<%- include('partials/foot') %>

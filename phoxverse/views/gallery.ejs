@@ -1,0 +1,20 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { kicker: 'Moments', heading: 'Gallery', sub: 'Launches, readings, school visits and festivals.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (items.length) { %>
+    <div class="masonry">
+      <% items.forEach((g, i) => { %>
+        <figure class="gallery-item"><button type="button" class="lightbox-open" data-index="<%= i %>" data-src="<%= g.image %>" data-caption="<%= g.caption || '' %>"><img src="<%= g.image %>" alt="<%= g.caption || '' %>" loading="lazy"></button><% if (g.caption) { %><figcaption><%= g.caption %></figcaption><% } %></figure>
+      <% }) %>
+    </div>
+    <% } else { %><p class="empty">No photos yet.</p><% } %>
+  </div>
+</section>
+<div class="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Next">›</button>
+</div>
+<%- include('partials/foot') %>

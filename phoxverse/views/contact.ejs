@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { kicker: 'Contact', heading: 'Say hello', sub: 'For events, interviews, school visits or just to share what a book meant to you.' }) %>
+<section class="section">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <h3>Get in touch</h3>
+      <% if (site.email) { %><p><strong>Email</strong><br><a href="mailto:<%= site.email %>"><%= site.email %></a></p><% } %>
+      <% if (site.phone) { %><p><strong>Phone</strong><br><%= site.phone %></p><% } %>
+      <% if (site.address) { %><p class="pre"><strong>Address</strong><br><%= site.address %></p><% } %>
+      <div class="socials socials-dark">
+        <% [['instagram','Instagram'],['facebook','Facebook'],['twitter','X'],['youtube','YouTube']].forEach(([k, label]) => { if (site[k]) { %>
+          <a href="<%= site[k] %>" target="_blank" rel="noopener" aria-label="<%= label %>"><%- include('partials/icon', { name: k }) %></a>
+        <% } }) %>
+      </div>
+    </div>
+    <div class="card">
+      <% if (sent) { %>
+        <div class="notice notice-ok">Thank you! Your message has been sent.</div>
+      <% } %>
+      <% if (error) { %><div class="notice notice-err"><%= error %></div><% } %>
+      <form method="post" action="/contact" class="form">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-row"><label>Your name<input name="name" required value="<%= form.name || '' %>"></label><label>Email<input name="email" type="email" required value="<%= form.email || '' %>"></label></div>
+        <label>Subject<input name="subject" value="<%= form.subject || '' %>"></label>
+        <label>Message<textarea name="message" rows="6" required><%= form.message || '' %></textarea></label>
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+<%- include('partials/foot') %>

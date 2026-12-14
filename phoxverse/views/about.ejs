@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { kicker: 'About', heading: 'The story behind ' + site.site_name, sub: site.tagline }) %>
+<section class="section">
+  <div class="container about-page">
+    <aside class="about-aside">
+      <div class="portrait"><img src="<%= site.portrait || '/img/samples/portrait.svg' %>" alt="Portrait"></div>
+      <div class="socials socials-dark">
+        <% [['instagram','Instagram'],['facebook','Facebook'],['twitter','X'],['youtube','YouTube']].forEach(([k, label]) => { if (site[k]) { %>
+          <a href="<%= site[k] %>" target="_blank" rel="noopener" aria-label="<%= label %>"><%- include('partials/icon', { name: k }) %></a>
+        <% } }) %>
+      </div>
+    </aside>
+    <article class="prose"><%- md(site.about_body) %></article>
+  </div>
+</section>
+<% if (awards.length) { %>
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head"><div><p class="kicker">Recognition</p><h2>Awards &amp; honours</h2></div><a class="link-arrow" href="/awards">See all <span>→</span></a></div>
+    <div class="award-grid">
+      <% awards.forEach(a => { %><div class="award-card"><span class="award-year"><%= a.year %></span><h3><%= a.title %></h3><p><%= a.description %></p></div><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+<%- include('partials/foot') %>

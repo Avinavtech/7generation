@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in — <%= site.site_name %></title><meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css"></head>
+<body class="login-page">
+  <form class="login-card" method="post" action="/admin/login">
+    <h1><%= site.site_name %></h1><p class="muted">Sign in to manage your website</p>
+    <% if (error) { %><div class="alert"><%= error %></div><% } %>
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="next" value="<%= next %>">
+    <label>Username<input name="username" autocomplete="username" required autofocus></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn">Log in</button>
+    <a class="muted small" href="/">← Back to website</a>
+  </form>
+</body></html>

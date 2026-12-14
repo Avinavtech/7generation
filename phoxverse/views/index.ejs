@@ -1,0 +1,87 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <p class="kicker"><%= site.hero_kicker %></p>
+      <h1><%= site.hero_heading %></h1>
+      <p class="lead"><%= site.hero_text %></p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/books">Explore the books</a>
+        <a class="btn btn-ghost" href="/about">About <%= site.site_name %></a>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <div class="hero-frame"><img src="<%= site.hero_image || '/img/samples/hero.svg' %>" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<% if (featured.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="kicker">Bookshelf</p><h2>Featured books</h2></div>
+      <a class="link-arrow" href="/books">See all books <span>→</span></a>
+    </div>
+    <div class="book-grid">
+      <% featured.forEach(book => { %><%- include('partials/book-card', { book }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section section-tint">
+  <div class="container about-split">
+    <div class="portrait reveal"><img src="<%= site.portrait || '/img/samples/portrait.svg' %>" alt="Portrait"></div>
+    <div class="reveal">
+      <p class="kicker">About</p>
+      <h2>A storyteller at heart</h2>
+      <p class="lead"><%= site.about_short %></p>
+      <a class="btn btn-primary" href="/about">Read the full story</a>
+    </div>
+  </div>
+</section>
+
+<% if (site.quote_text) { %>
+<section class="quote-band">
+  <div class="container">
+    <blockquote><p>“<%= site.quote_text %>”</p><% if (site.quote_author) { %><cite>— <%= site.quote_author %></cite><% } %></blockquote>
+  </div>
+</section>
+<% } %>
+
+<% if (posts.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="kicker">Journal</p><h2>Latest posts</h2></div>
+      <a class="link-arrow" href="/posts">All posts <span>→</span></a>
+    </div>
+    <div class="post-grid">
+      <% posts.forEach(post => { %><%- include('partials/post-card', { post }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (gallery.length) { %>
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="kicker">Moments</p><h2>From the gallery</h2></div>
+      <a class="link-arrow" href="/gallery">View gallery <span>→</span></a>
+    </div>
+    <div class="gallery-strip">
+      <% gallery.forEach(g => { %><a href="/gallery" class="gallery-thumb"><img src="<%= g.image %>" alt="<%= g.caption || '' %>" loading="lazy"></a><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="cta">
+  <div class="container cta-inner">
+    <div><h2>Invite <%= site.site_name %> to your school, library or festival</h2><p>Readings, talks and storytelling sessions for readers of every age.</p></div>
+    <a class="btn btn-light" href="/contact">Get in touch</a>
+  </div>
+</section>
+<%- include('partials/foot') %>

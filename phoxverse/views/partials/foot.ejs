@@ -1,0 +1,36 @@
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand brand-light" href="/"><span class="brand-name"><%= site.site_name %></span></a>
+      <p class="footer-text"><%= site.footer_text %></p>
+      <div class="socials">
+        <% [['instagram','Instagram'],['facebook','Facebook'],['twitter','X'],['youtube','YouTube']].forEach(([k, label]) => { if (site[k]) { %>
+          <a href="<%= site[k] %>" target="_blank" rel="noopener" aria-label="<%= label %>"><%- include('icon', { name: k }) %></a>
+        <% } }) %>
+      </div>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul class="footer-links">
+        <li><a href="/about">About</a></li><li><a href="/books">Books</a></li><li><a href="/posts">Posts</a></li>
+        <li><a href="/gallery">Gallery</a></li><li><a href="/awards">Awards</a></li><li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <ul class="footer-links">
+        <% if (site.email) { %><li><a href="mailto:<%= site.email %>"><%= site.email %></a></li><% } %>
+        <% if (site.phone) { %><li><%= site.phone %></li><% } %>
+        <% if (site.address) { %><li class="pre"><%= site.address %></li><% } %>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <%= new Date().getFullYear() %> <%= site.site_name %>. All rights reserved.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

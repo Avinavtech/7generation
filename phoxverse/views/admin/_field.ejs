@@ -1,0 +1,25 @@
+<% const v = value == null ? '' : value; %>
+<div class="field field-<%= f.type %>">
+<% if (f.type === 'checkbox') { %>
+  <label class="check"><input type="checkbox" name="<%= f.name %>" value="1" <%= v ? 'checked' : '' %>> <%= f.label %></label>
+<% } else { %>
+  <label for="f-<%= f.name %>"><%= f.label %><% if (f.required) { %> <span class="req">*</span><% } %></label>
+  <% if (f.type === 'textarea') { %>
+    <textarea id="f-<%= f.name %>" name="<%= f.name %>" rows="<%= f.rows || 4 %>"><%= v %></textarea>
+  <% } else if (f.type === 'markdown') { %>
+    <div class="md-tools"><button type="button" data-md="**" title="Bold"><b>B</b></button><button type="button" data-md="*" title="Italic"><i>I</i></button><button type="button" data-md="## " data-line title="Heading">H</button><button type="button" data-md="- " data-line title="List">•</button><button type="button" data-md="> " data-line title="Quote">❝</button><button type="button" data-md="link" title="Link">🔗</button><span class="muted small">Markdown supported</span></div>
+    <textarea id="f-<%= f.name %>" name="<%= f.name %>" rows="<%= f.rows || 10 %>" class="md"><%= v %></textarea>
+  <% } else if (f.type === 'image') { %>
+    <div class="img-field">
+      <img class="img-preview" src="<%= v %>" alt="" <%= v ? '' : 'hidden' %>>
+      <div>
+        <input id="f-<%= f.name %>" type="file" name="<%= f.name %>" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" <%= f.required && !v ? 'required' : '' %>>
+        <% if (v && !f.required) { %><label class="check small"><input type="checkbox" name="<%= f.name %>__remove" value="1"> Remove image</label><% } %>
+      </div>
+    </div>
+  <% } else { %>
+    <input id="f-<%= f.name %>" type="<%= f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text' %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %>>
+  <% } %>
+<% } %>
+<% if (f.hint) { %><p class="hint"><%= f.hint %></p><% } %>
+</div>

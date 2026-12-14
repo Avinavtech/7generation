@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { kicker: 'Journal', heading: 'Posts', sub: 'Reflections, news and notes from the writing desk.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (posts.length) { %>
+      <div class="post-grid"><% posts.forEach(post => { %><%- include('partials/post-card', { post }) %><% }) %></div>
+      <% if (pages > 1) { %>
+      <nav class="pager">
+        <% if (page > 1) { %><a class="btn btn-ghost" href="/posts?page=<%= page - 1 %>">← Newer</a><% } %>
+        <span>Page <%= page %> of <%= pages %></span>
+        <% if (page < pages) { %><a class="btn btn-ghost" href="/posts?page=<%= page + 1 %>">Older →</a><% } %>
+      </nav>
+      <% } %>
+    <% } else { %><p class="empty">No posts yet.</p><% } %>
+  </div>
+</section>
+<%- include('partials/foot') %>

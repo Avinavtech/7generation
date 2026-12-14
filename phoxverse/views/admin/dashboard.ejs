@@ -1,0 +1,24 @@
+<%- include('_top') %>
+<h1>Welcome back</h1>
+<p class="muted">Manage everything on <%= site.site_name %> from here.</p>
+<div class="stat-grid">
+  <% [['books','Books'],['posts','Posts'],['gallery','Photos'],['awards','Awards'],['messages','Messages']].forEach(([k, l]) => { %>
+    <a class="stat" href="/admin/<%= k %>"><span class="stat-num"><%= counts[k] %></span><span><%= l %></span></a>
+  <% }) %>
+</div>
+<div class="quick">
+  <a class="btn" href="/admin/books/new">+ Add a book</a>
+  <a class="btn" href="/admin/posts/new">+ Write a post</a>
+  <a class="btn btn-soft" href="/admin/gallery/new">+ Upload a photo</a>
+  <a class="btn btn-soft" href="/admin/settings">Edit home &amp; about pages</a>
+</div>
+<div class="panel">
+  <h2>Latest messages</h2>
+  <% if (latest.length) { %>
+    <table class="table"><tbody>
+      <% latest.forEach(m => { %><tr class="<%= m.is_read ? '' : 'unread' %>"><td><strong><%= m.name %></strong><br><span class="muted small"><%= m.email %></span></td><td><%= m.subject || (m.message || '').slice(0, 80) %></td><td class="muted small nowrap"><%= fmtDate(m.created_at) %></td></tr><% }) %>
+    </tbody></table>
+    <a href="/admin/messages">All messages →</a>
+  <% } else { %><p class="muted">No messages yet.</p><% } %>
+</div>
+<%- include('_bottom') %>

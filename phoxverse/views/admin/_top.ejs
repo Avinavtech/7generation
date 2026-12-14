@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — <%= site.site_name %></title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+<aside class="sidebar">
+  <a class="a-brand" href="/admin"><%= site.site_name %> <small>Admin</small></a>
+  <nav>
+    <a href="/admin" class="<%= path === '/' ? 'active' : '' %>">Dashboard</a>
+    <% Object.entries(resources).forEach(([k, r]) => { %><a href="/admin/<%= k %>" class="<%= path.startsWith('/' + k) ? 'active' : '' %>"><%= r.label %></a><% }) %>
+    <a href="/admin/messages" class="<%= path.startsWith('/messages') ? 'active' : '' %>">Messages <% if (unread) { %><span class="badge"><%= unread %></span><% } %></a>
+    <a href="/admin/settings" class="<%= path.startsWith('/settings') ? 'active' : '' %>">Settings</a>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="/" target="_blank">View site ↗</a>
+    <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="linkish">Log out</button></form>
+  </div>
+</aside>
+<div class="a-main">
+<% if (flash) { %><div class="flash"><%= flash %></div><% } %>

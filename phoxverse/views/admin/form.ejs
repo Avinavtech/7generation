@@ -1,0 +1,12 @@
+<%- include('_top') %>
+<div class="a-head"><h1><%= isNew ? 'New ' + r.singular.toLowerCase() : 'Edit ' + r.singular.toLowerCase() %></h1><a href="/admin/<%= key %>">← Back to <%= r.label.toLowerCase() %></a></div>
+<% if (typeof error !== 'undefined' && error) { %><div class="alert"><%= error %></div><% } %>
+<form class="panel a-form" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% r.fields.forEach(f => { %><%- include('_field', { f, value: row[f.name] }) %><% }) %>
+  <% if (r.slugFrom) { %>
+    <div class="field"><label for="f-slug">Web address</label><div class="slug-row"><span class="muted">/<%= key %>/</span><input id="f-slug" name="slug" value="<%= row.slug || '' %>" placeholder="made from the title if left empty"></div></div>
+  <% } %>
+  <div class="form-actions"><button class="btn">Save <%= r.singular.toLowerCase() %></button><a href="/admin/<%= key %>" class="muted">Cancel</a></div>
+</form>
+<%- include('_bottom') %>
