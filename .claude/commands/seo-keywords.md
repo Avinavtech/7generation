@@ -1,5 +1,7 @@
 ---
 description: Keyword research and keyword-to-page mapping
-argument-hint: [optional extra seed keywords]
+argument-hint: <project> [focus]
 ---
-Use the seo-agent subagent to run phase 3 (keyword research) only, then write the keyword-to-page assignments into seo/seo.config.json. Extra seed keywords: $ARGUMENTS
+Use the seo-agent subagent to run phase 3 (keyword research), then write the keyword-to-page assignments into project.json for project: $ARGUMENTS
+
+If no project is given, list the projects and ask which one.

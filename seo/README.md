@@ -1,33 +1,67 @@
 # SEO Agent
 
-A Claude Code agent that researches, optimizes and tracks SEO for this site.
+A Claude Code agent that does SEO for **any website you add as a project**: market research,
+competitor research, keyword research, on-page keyword insertion and technical fixes, backlink
+prospecting with outreach drafts, and a tracking plan.
 
-## How to use it
+## Quick start (inside Claude Code, in this folder)
 
-In Claude Code, in this repository, type one of these:
+```
+/seo-new https://clientsite.com          add a website as a project
+/seo-projects                            list projects + latest scores
+/seo clientsite                          full run: market → competitors → keywords → on-page → backlinks → plan
+```
+
+## All commands
 
 | Command | What it does |
 | --- | --- |
-| `/seo` | Full run: market → competitors → keywords → on-page → backlinks → 30/60/90-day plan. Asks before editing pages. |
-| `/seo-market` | Audience, search intent, top questions, trends. |
-| `/seo-competitors [urls]` | Finds who ranks on Google, their content gaps and link sources. |
-| `/seo-keywords [seeds]` | Keyword research, clusters, and one primary keyword per page (saved to the config). |
-| `/seo-optimize [page]` | Inserts keywords into title, meta, H1, headings, copy, alt text; adds canonical, Open Graph, JSON-LD, sitemap. Before/after score. |
-| `/seo-backlinks` | Finds real backlink prospects, adds them to `backlinks/prospects.csv`, drafts outreach emails. |
-| `/seo-audit` | Quick scored audit, no web research. |
+| `/seo-new <domain> [local folder]` | Adds a project, fills in business/market/seed keywords from the live site, runs a first audit. |
+| `/seo-projects` | Lists projects with their last audit date and score. |
+| `/seo <project>` | Full run, phases 1–6. Asks before changing any page. |
+| `/seo-market <project>` | Audience, search intent, top questions, trends. |
+| `/seo-competitors <project>` | Who really ranks on Google, their content gaps and link sources. |
+| `/seo-keywords <project>` | Keyword research and clusters; one primary keyword per page, saved to the project. |
+| `/seo-optimize <project> [page]` | Inserts keywords into title, meta, H1, headings, copy, alt text; adds canonical, Open Graph, JSON-LD, sitemap. Before/after score. |
+| `/seo-backlinks <project>` | Real backlink prospects in `backlinks/prospects.csv` + drafted outreach emails. |
+| `/seo-audit <project>` | Quick scored audit, no web research. |
 
-Or just ask: "use the seo-agent to …". The agent itself is defined in `.claude/agents/seo-agent.md`.
+You can also just say: "use the seo-agent on <project> to …".
 
-## Files
+## Projects
 
-- `seo.config.json` — brand, **live domain**, market, seed keywords, competitors, and the keyword assigned to each page. Set `site.domain` before generating the sitemap.
-- `tools/seo.py` — offline auditor (no installs needed): `audit`, `keywords`, `sitemap`.
-- `reports/` — dated research reports and audits; the agent reads past ones to build on them.
-- `backlinks/prospects.csv` — outreach tracker.
+Each project lives in `seo/projects/<project>/`:
+
+```
+project.json             domain, local site folder (optional), CMS, business, market, audience,
+                         seed keywords, competitors, and the keywords assigned to each page
+reports/                 dated research reports and audits (the agent builds on earlier ones)
+backlinks/prospects.csv  outreach tracker
+output/                  sitemap.xml, robots.txt and paste-ready page changes for live sites
+```
+
+Two kinds of project:
+
+- **Local** — you have the site's files (give `--path`). The agent edits the HTML directly.
+- **Live-only** — just a domain (WordPress, Shopify, Wix, anything). The agent crawls the live
+  site and writes exact copy-paste changes to `output/`, or applies them through a connected
+  CMS/host when you allow it.
+
+## The command-line tool (works without Claude)
+
+```bash
+python3 seo/tools/seo.py new acme --name "Acme Plumbing" --domain https://acme.com --market "Austin, TX" --seeds "plumber austin, water heater repair"
+python3 seo/tools/seo.py list
+python3 seo/tools/seo.py audit acme            # crawls up to 30 pages (--max-pages N)
+python3 seo/tools/seo.py keywords acme / "plumber austin"
+python3 seo/tools/seo.py sitemap acme
+```
+
+Python 3.9+ only, no packages to install.
 
 ## Limits, honestly
 
-- Nobody can guarantee a #1 ranking; the agent does the work and measures it.
-- Search volumes and difficulty are **estimates** from Google results, not from paid tools. Paste exports from Google Search Console, Keyword Planner, Ahrefs or Semrush into the chat and the agent will use the real numbers.
-- Backlinks: the agent finds and pitches white-hat opportunities; **you** send the emails. It will not buy links or spam, which gets sites penalised.
-- Rankings depend on a live domain, Google Search Console verification, and time (typically 3–6+ months).
+- No one can guarantee a #1 ranking. The agent does the work and measures it; results usually take 3–6+ months.
+- Search volume and difficulty are **estimates** from Google results. Paste Search Console, Keyword Planner, Ahrefs or Semrush exports and the agent will use the real numbers.
+- Backlinks: it finds white-hat opportunities and drafts pitches; **you** send them. It won't buy links or spam.
+- Run it in Claude Code on your own computer for full web access; cloud sessions may only reach allow-listed websites.

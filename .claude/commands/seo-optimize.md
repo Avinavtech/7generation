@@ -1,7 +1,7 @@
 ---
-description: Insert target keywords and fix on-page/technical SEO on the site pages
-argument-hint: [optional page, e.g. index.html]
+description: Insert target keywords and fix on-page and technical SEO for a project
+argument-hint: <project> [page]
 ---
-Use the seo-agent subagent to run phase 4 (on-page optimization). Page(s): $ARGUMENTS (all pages in seo/seo.config.json if empty).
+Use the seo-agent subagent to run phase 4 (on-page optimization) for: $ARGUMENTS
 
-Run `python3 seo/tools/seo.py audit` first, make the edits, re-run it, and report the before/after scores and keyword placement table. If no primary keyword is assigned yet, run phase 3 first.
+Audit first, show the planned changes and get approval, apply them (local files) or write paste-ready changes to output/ (live-only sites), then re-audit and report before/after scores. If no keywords are assigned yet, run phase 3 first.
