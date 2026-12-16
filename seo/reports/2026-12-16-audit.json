@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-16",
+  "site": [
+    {
+      "check": "robots.txt exists",
+      "pass": false,
+      "fix": "Run `python3 seo/tools/seo.py sitemap` to create robots.txt."
+    },
+    {
+      "check": "sitemap.xml exists",
+      "pass": false,
+      "fix": "Run `python3 seo/tools/seo.py sitemap`, then submit it in Google Search Console."
+    },
+    {
+      "check": "Real domain configured",
+      "pass": false,
+      "fix": "Set site.domain in seo/seo.config.json to the live https:// domain."
+    },
+    {
+      "check": "More than one indexable page",
+      "pass": false,
+      "fix": "Create a page per keyword cluster (see keyword plan); one page cannot rank for everything."
+    }
+  ],
+  "pages": [
+    {
+      "page": "index.html",
+      "score": 61,
+      "title": "Seven Generations Rental Income \u2014 Build Generational Wealth Through Rental Real Estate",
+      "meta_description": "Seven Generations Rental Income helps you build lasting, passive rental income through smart real estate investing \u2014 wealth designed to serve seven generations.",
+      "h1": [
+        "Rental income that outlives you."
+      ],
+      "word_count": 923,
+      "headings": [
+        [
+          1,
+          "Rental income that outlives you."
+        ],
+        [
+          2,
+          "Four steps from savings to a self-sustaining portfolio"
+        ],
+        [
+          3,
+          "Set your legacy plan"
+        ],
+        [
+          3,
+          "Source vetted doors"
+        ],
+        [
+          3,
+          "Acquire & place tenants"
+        ],
+        [
+          3,
+          "Hold & compound"
+        ],
+        [
+          2,
+          "The oldest wealth strategy, done deliberately"
+        ],
+        [
+          3,
+          "Monthly cash flow"
+        ],
+        [
+          3,
+          "Debt paydown"
+        ],
+        [
+          3,
+          "Long-term appreciation"
+        ],
+        [
+          3,
+          "Tax advantages"
+        ],
+        [
+          3,
+          "The seven-generation test"
+        ],
+        [
+          2,
+          "The kind of doors we build portfolios from"
+        ],
+        [
+          3,
+          "Cedar Row Rental"
+        ],
+        [
+          3,
+          "Maple & Vine Duplex"
+        ],
+        [
+          3,
+          "Riverbend Fourplex"
+        ],
+        [
+          2,
+          "Numbers built to be handed down"
+        ],
+        [
+          2,
+          "Families building income that lasts"
+        ],
+        [
+          2,
+          "What you're probably wondering"
+        ],
+        [
+          2,
+          "Plant the first door of a seven-generation portfolio"
+        ],
+        [
+          4,
+          "Explore"
+        ],
+        [
+          4,
+          "Company"
+        ],
+        [
+          4,
+          "Contact"
+        ]
+      ],
+      "checks": [
+        {
+          "check": "Title present",
+          "pass": true,
+          "weight": 8,
+          "fix": "Add a unique <title>.",
+          "detail": ""
+        },
+        {
+          "check": "Title length 30\u201360 chars",
+          "pass": false,
+          "weight": 4,
+          "fix": "Keep the title between 30 and 60 characters so Google does not truncate it.",
+          "detail": "86 chars"
+        },
+        {
+          "check": "Meta description present",
+          "pass": true,
+          "weight": 6,
+          "fix": "Add <meta name=\"description\">.",
+          "detail": ""
+        },
+        {
+          "check": "Meta description 70\u2013160 chars",
+          "pass": true,
+          "weight": 3,
+          "fix": "Write a 70\u2013160 character description that sells the click.",
+          "detail": "160 chars"
+        },
+        {
+          "check": "Exactly one H1",
+          "pass": true,
+          "weight": 6,
+          "fix": "Use one H1 per page.",
+          "detail": "1 H1"
+        },
+        {
+          "check": "No skipped heading levels",
+          "pass": false,
+          "weight": 2,
+          "fix": "Don't jump heading levels (e.g. H2 straight to H4).",
+          "detail": "H2\u2192H4"
+        },
+        {
+          "check": "html lang set",
+          "pass": true,
+          "weight": 2,
+          "fix": "Add lang=\"en\" (or the right language) to <html>.",
+          "detail": ""
+        },
+        {
+          "check": "Viewport meta",
+          "pass": true,
+          "weight": 3,
+          "fix": "Add a responsive viewport meta tag.",
+          "detail": ""
+        },
+        {
+          "check": "Canonical URL",
+          "pass": false,
+          "weight": 5,
+          "fix": "Add <link rel=\"canonical\" href=\"https://your-domain/page\">.",
+          "detail": ""
+        },
+        {
+          "check": "Indexable (no noindex)",
+          "pass": true,
+          "weight": 10,
+          "fix": "Remove noindex from meta robots.",
+          "detail": ""
+        },
+        {
+          "check": "Open Graph tags",
+          "pass": false,
+          "weight": 3,
+          "fix": "Add og:title, og:description, og:image (and og:url) for rich social shares.",
+          "detail": ""
+        },
+        {
+          "check": "Twitter card",
+          "pass": false,
+          "weight": 1,
+          "fix": "Add <meta name=\"twitter:card\" content=\"summary_large_image\">.",
+          "detail": ""
+        },
+        {
+          "check": "Favicon",
+          "pass": false,
+          "weight": 1,
+          "fix": "Add a favicon link.",
+          "detail": ""
+        },
+        {
+          "check": "Structured data (JSON-LD)",
+          "pass": false,
+          "weight": 5,
+          "fix": "Add valid JSON-LD (Organization, WebSite, FAQPage, LocalBusiness, Article... as fits).",
+          "detail": ""
+        },
+        {
+          "check": "All images have alt",
+          "pass": true,
+          "weight": 3,
+          "fix": "Add descriptive alt text to every <img>.",
+          "detail": ""
+        },
+        {
+          "check": "Content depth \u2265 600 words",
+          "pass": true,
+          "weight": 5,
+          "fix": "Thin content rarely ranks; expand with genuinely useful sections.",
+          "detail": "923 words"
+        },
+        {
+          "check": "Links to other pages on the site",
+          "pass": false,
+          "weight": 3,
+          "fix": "A single page can only rank for a few terms. Add dedicated pages per topic and link between them.",
+          "detail": "0 page links, 17 in-page anchors"
+        },
+        {
+          "check": "Descriptive anchor text",
+          "pass": true,
+          "weight": 1,
+          "fix": "Replace 'click here'-style anchors with descriptive text.",
+          "detail": ""
+        },
+        {
+          "check": "Primary keyword assigned",
+          "pass": false,
+          "weight": 6,
+          "fix": "Set pages.\"index.html\".primary_keyword in seo/seo.config.json (run keyword research first).",
+          "detail": ""
+        }
+      ],
+      "keywords": []
+    }
+  ]
+}
